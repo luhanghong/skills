@@ -1,0 +1,50 @@
+{
+  "name": "luhanghong-skills",
+  "owner": {
+    "name": "luhanghong"
+  },
+  "metadata": {
+    "description": "Everyday engineering skills for any coding agent."
+  },
+  "plugins": [
+    {
+      "name": "git-skills",
+      "description": "Git workflow: branches, commits, merges, pushes, and release tags under the workflow a repository records in .gitmessage.",
+      "source": "./skills",
+      "strict": false,
+      "skills": [
+        "./git-branch-create",
+        "./git-branch-delete",
+        "./git-commit",
+        "./git-fetch",
+        "./git-merge",
+        "./git-pull",
+        "./git-push",
+        "./git-tag"
+      ]
+    },
+    {
+      "name": "hf-skills",
+      "description": "Hugging Face Hub: set up model and dataset repositories, upload in atomic commits, and download at a pinned revision.",
+      "source": "./skills",
+      "strict": false,
+      "skills": [
+        "./hf-download",
+        "./hf-setup",
+        "./hf-upload"
+      ]
+    },
+    {
+      "name": "repo-skills",
+      "description": "Repository setup: baseline git files, front-page documents, brand assets, and Python environments.",
+      "source": "./skills",
+      "strict": false,
+      "skills": [
+        "./repo-brand",
+        "./repo-docs",
+        "./repo-env-py",
+        "./repo-init"
+      ]
+    }
+  ]
+}

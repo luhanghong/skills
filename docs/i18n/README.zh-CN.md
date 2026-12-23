@@ -15,14 +15,11 @@
   <a href="https://github.com/luhanghong/skills/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/luhanghong/skills"></a>
   <a href="https://agentskills.io"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent%20Skills-open%20format-8250df"></a>
   <a href="#-快速开始"><img alt="Claude Code plugins" src="https://img.shields.io/badge/Claude%20Code-plugins-D97757?logo=claude&logoColor=white"></a>
+  <a href="CONTRIBUTING.zh-CN.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen"></a>
+  <a href="https://www.conventionalcommits.org"><img alt="Conventional Commits" src="https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white"></a>
   <!-- Reserved badge: uncomment once skills.sh lists this repository.
   <a href="https://skills.sh/luhanghong/skills"><img alt="skills.sh" src="https://skills.sh/b/luhanghong/skills"></a>
   -->
-</p>
-
-<p>
-  <a href="CONTRIBUTING.zh-CN.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen"></a>
-  <a href="https://www.conventionalcommits.org"><img alt="Conventional Commits" src="https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white"></a>
 </p>
 
 <p>🌐 <a href="../../README.md">English</a> | <b>简体中文</b></p>

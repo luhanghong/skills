@@ -64,7 +64,7 @@ Install the skills per the README at https://github.com/luhanghong/skills
 
 ```sh
 npx skills add luhanghong/skills                     # choose skills and tools
-npx skills add luhanghong/skills -y --skill "*"      # everything, no questions
+npx skills add luhanghong/skills -y --skill "*"      # all skills
 npx skills add luhanghong/skills -y --skill "git-*"  # one group
 ```
 

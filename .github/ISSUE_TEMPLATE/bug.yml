@@ -1,0 +1,33 @@
+name: Bug report
+description: A skill did something wrong, or did not run when it should have.
+labels: [bug]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill and version
+      description: The skill's name and the release tag or commit you installed.
+      placeholder: git-commit, v0.1.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Agent tool and model, operating system, shell, and git version.
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: What you asked
+      description: The prompt you gave the agent, and the state of the repository when it matters.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what you expected
+      description: Include the commands the agent ran. Remove tokens, private paths, and names first.
+    validations:
+      required: true

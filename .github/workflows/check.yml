@@ -1,0 +1,22 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # The protect-main ruleset requires this job by its name, "check".
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Lint shell scripts
+        run: shellcheck -s sh -S warning scripts/*.sh skills/*/scripts/*.sh
+      - name: Validate skills
+        run: sh scripts/check.sh
+      - name: Check that the brand files match their inputs
+        run: pipx run assets/brand/scripts/build.py --check

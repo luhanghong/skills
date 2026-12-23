@@ -20,7 +20,7 @@
 <p>
   <a href="https://github.com/luhanghong/skills/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/luhanghong/skills"></a>
   <a href="https://github.com/luhanghong/skills/issues"><img alt="Issues" src="https://img.shields.io/github/issues/luhanghong/skills"></a>
-  <a href="https://github.com/luhanghong/skills/pulls"><img alt="Pull requests" src="https://img.shields.io/github/issues-pr/luhanghong/skills"></a>
+  <a href="CONTRIBUTING.zh-CN.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen"></a>
   <a href="https://www.conventionalcommits.org"><img alt="Conventional Commits" src="https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white"></a>
 </p>
 

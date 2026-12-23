@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "name": "skills",
+    "display_name": "skills",
+    "wordmark": "skills",
+    "tagline": [
+      "Everyday engineering skills",
+      "for any coding agent"
+    ],
+    "file_prefix": ""
+  },
+  "level": "system",
+  "elements": {
+    "mark": [
+      "light",
+      "dark",
+      "black",
+      "white"
+    ],
+    "lockup-horizontal": [
+      "light",
+      "dark",
+      "black",
+      "white"
+    ],
+    "social-preview": [
+      "light"
+    ]
+  },
+  "export": {
+    "png": {
+      "svg/mark": [
+        512
+      ],
+      "svg/lockup": [],
+      "svg/social": [
+        "native"
+      ]
+    },
+    "pdf": {
+      "svg/mark": "skip",
+      "svg/lockup": "skip",
+      "svg/social": "skip"
+    },
+    "ico": {},
+    "copies": {}
+  }
+}

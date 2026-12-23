@@ -1,0 +1,134 @@
+{
+  "$description": "Brand design tokens in the Design Tokens Format Module 2025.10 (https://www.designtokens.org/TR/2025.10/format/). Light and dark name the background a value is used on.",
+  "color": {
+    "$type": "color",
+    "neutral": {
+      "paper": {
+        "$description": "Light background.",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#ffffff"
+        }
+      },
+      "night": {
+        "$description": "Dark background (GitHub dark default).",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.051,
+            0.0667,
+            0.0902
+          ],
+          "hex": "#0d1117"
+        }
+      }
+    },
+    "primary": {
+      "light": {
+        "$description": "Pine: the first piece and the name.",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0902,
+            0.251,
+            0.2275
+          ],
+          "hex": "#17403a"
+        }
+      },
+      "dark": {
+        "$description": "Pale pine: the first piece and the name; also text on pine.",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8941,
+            0.9255,
+            0.8941
+          ],
+          "hex": "#e4ece4"
+        }
+      }
+    },
+    "accent": {
+      "light": {
+        "$description": "Ochre: the second piece.",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7608,
+            0.4863,
+            0.0549
+          ],
+          "hex": "#c27c0e"
+        }
+      },
+      "dark": {
+        "$description": "Light ochre: the second piece.",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.851,
+            0.5608,
+            0.1216
+          ],
+          "hex": "#d98f1f"
+        }
+      }
+    }
+  },
+  "font": {
+    "wordmark": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": [
+          "Alegreya Sans",
+          "sans-serif"
+        ]
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 800
+      }
+    },
+    "tagline": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": [
+          "Alegreya Sans",
+          "sans-serif"
+        ]
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 500
+      }
+    }
+  },
+  "size": {
+    "clear-space": {
+      "$type": "number",
+      "$description": "Free space on every side of the mark or lockup, as a fraction of the mark height.",
+      "$value": 0.25
+    },
+    "min": {
+      "$type": "dimension",
+      "mark": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "lockup-horizontal": {
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      }
+    }
+  }
+}

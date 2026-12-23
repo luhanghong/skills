@@ -1,0 +1,27 @@
+{
+  "$description": "The dovetail seam on a square grid, top to center; the lower half is this path turned 180 degrees about the center. gap is the width of the open seam in the one-color renditions.",
+  "grid": 96,
+  "seam": [
+    [
+      48,
+      0
+    ],
+    [
+      48,
+      14
+    ],
+    [
+      20,
+      8
+    ],
+    [
+      20,
+      42
+    ],
+    [
+      48,
+      36
+    ]
+  ],
+  "gap": 5.5
+}

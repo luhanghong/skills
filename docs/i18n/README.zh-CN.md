@@ -17,6 +17,13 @@
   <a href="../../AGENTS.md"><img alt="AGENTS.md" src="https://img.shields.io/badge/AGENTS.md-ready-24292f"></a>
 </p>
 
+<p>
+  <a href="https://github.com/luhanghong/skills/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/luhanghong/skills"></a>
+  <a href="https://github.com/luhanghong/skills/issues"><img alt="Issues" src="https://img.shields.io/github/issues/luhanghong/skills"></a>
+  <a href="https://github.com/luhanghong/skills/pulls"><img alt="Pull requests" src="https://img.shields.io/github/issues-pr/luhanghong/skills"></a>
+  <a href="https://www.conventionalcommits.org"><img alt="Conventional Commits" src="https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white"></a>
+</p>
+
 <p>🌐 <a href="../../README.md">English</a> | <b>简体中文</b></p>
 
 </div>
@@ -38,7 +45,7 @@
 **一句话安装**：把下面这句话发给你的编程 agent，也可以补充要求，例如“只装 git 技能”或“只装到这个项目”：
 
 ```text
-安装 https://github.com/luhanghong/skills 中的技能，安装方法见该仓库的 README。
+按 https://github.com/luhanghong/skills 的 README 安装技能
 ```
 
 **任意 agent 工具**：使用 [skills CLI](https://github.com/vercel-labs/skills)（需要 Node.js）：

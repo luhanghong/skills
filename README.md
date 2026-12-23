@@ -17,6 +17,13 @@
   <a href="AGENTS.md"><img alt="AGENTS.md" src="https://img.shields.io/badge/AGENTS.md-ready-24292f"></a>
 </p>
 
+<p>
+  <a href="https://github.com/luhanghong/skills/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/luhanghong/skills"></a>
+  <a href="https://github.com/luhanghong/skills/issues"><img alt="Issues" src="https://img.shields.io/github/issues/luhanghong/skills"></a>
+  <a href="https://github.com/luhanghong/skills/pulls"><img alt="Pull requests" src="https://img.shields.io/github/issues-pr/luhanghong/skills"></a>
+  <a href="https://www.conventionalcommits.org"><img alt="Conventional Commits" src="https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white"></a>
+</p>
+
 <p>🌐 <b>English</b> | <a href="docs/i18n/README.zh-CN.md">简体中文</a></p>
 
 </div>
@@ -51,7 +58,7 @@ tools that read it.
 "only the git skills" or "for this project only":
 
 ```text
-Install the skills from https://github.com/luhanghong/skills as described in that repository's README.
+Install the skills per the README at https://github.com/luhanghong/skills
 ```
 
 **Any agent tool**, with the [skills CLI](https://github.com/vercel-labs/skills)

@@ -12,9 +12,17 @@
   <a href="../../LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-blue"></a>
   <a href="https://github.com/luhanghong/skills/releases"><img alt="Release" src="https://img.shields.io/github/v/release/luhanghong/skills"></a>
   <a href="https://github.com/luhanghong/skills/actions/workflows/check.yml"><img alt="check" src="https://github.com/luhanghong/skills/actions/workflows/check.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/luhanghong/skills/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/luhanghong/skills"></a>
   <a href="https://agentskills.io"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent%20Skills-open%20format-8250df"></a>
-  <a href="../../.claude-plugin/marketplace.json"><img alt="Claude Code plugins" src="https://img.shields.io/badge/Claude%20Code-plugins-D97757?logo=claude&logoColor=white"></a>
-  <a href="../../AGENTS.md"><img alt="AGENTS.md" src="https://img.shields.io/badge/AGENTS.md-ready-24292f"></a>
+  <a href="#-快速开始"><img alt="Claude Code plugins" src="https://img.shields.io/badge/Claude%20Code-plugins-D97757?logo=claude&logoColor=white"></a>
+  <!-- Reserved badge: uncomment once skills.sh lists this repository.
+  <a href="https://skills.sh/luhanghong/skills"><img alt="skills.sh" src="https://skills.sh/b/luhanghong/skills"></a>
+  -->
+</p>
+
+<p>
+  <a href="CONTRIBUTING.zh-CN.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen"></a>
+  <a href="https://www.conventionalcommits.org"><img alt="Conventional Commits" src="https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white"></a>
 </p>
 
 <p>🌐 <a href="../../README.md">English</a> | <b>简体中文</b></p>
@@ -38,7 +46,7 @@
 **一句话安装**：把下面这句话发给你的编程 agent，也可以补充要求，例如“只装 git 技能”或“只装到这个项目”：
 
 ```text
-安装 https://github.com/luhanghong/skills 中的技能，安装方法见该仓库的 README。
+按 https://github.com/luhanghong/skills 的 README 安装技能
 ```
 
 **任意 agent 工具**：使用 [skills CLI](https://github.com/vercel-labs/skills)（需要 Node.js）：

@@ -6,6 +6,8 @@ Notable changes to this project. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-23
+
 ### Added
 
 - `git-skills` plugin: `git-branch-create`, `git-branch-delete`,
@@ -15,4 +17,5 @@ Notable changes to this project. The format follows
 - `repo-skills` plugin: `repo-init`, `repo-docs`, `repo-brand`, and
   `repo-env-py`.
 
-[Unreleased]: https://github.com/luhanghong/skills/commits/main
+[Unreleased]: https://github.com/luhanghong/skills/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/luhanghong/skills/releases/tag/v0.1.0

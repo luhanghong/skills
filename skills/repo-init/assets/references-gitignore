@@ -1,0 +1,4 @@
+# Read-only reference material; only this file and README.md are tracked.
+*
+!.gitignore
+!README.md

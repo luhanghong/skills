@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "name": "<project-slug>",
+    "display_name": "<Project Name>",
+    "wordmark": "<NAME AS DRAWN>",
+    "tagline": "<one-line tagline>",
+    "file_prefix": ""
+  },
+  "level": "system",
+  "elements": {
+    "mark": ["light", "dark", "black", "white", "mono"],
+    "wordmark": ["light", "dark", "black", "white", "mono"],
+    "lockup-horizontal": ["light", "dark", "black", "white"],
+    "lockup-stacked": ["light", "dark", "black", "white"],
+    "app-icon": ["light", "dark"],
+    "favicon": ["adaptive"],
+    "banner": ["light", "dark"],
+    "social-preview": ["light", "dark"]
+  },
+  "export": {
+    "png": {
+      "svg/mark": [32, 64, 128, 256, 512, 1024],
+      "svg/wordmark": [1200, 2400],
+      "svg/lockup": [1200, 2400],
+      "svg/icon": [32, 180, 192, 512],
+      "svg/banner": [],
+      "svg/social": ["native"]
+    },
+    "pdf": {
+      "svg/mark": "vector",
+      "svg/wordmark": "vector",
+      "svg/lockup": "vector",
+      "svg/icon": "skip",
+      "svg/banner": "skip",
+      "svg/social": "skip"
+    },
+    "ico": { "favicon.ico": [32, 16] },
+    "copies": {}
+  }
+}

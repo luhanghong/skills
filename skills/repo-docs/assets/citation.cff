@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "<Project Name>"
+authors:
+  - family-names: "<Family>"
+    given-names: "<Given>"
+repository-code: "https://github.com/<o>/<r>"
+license: "<SPDX id>"
+preferred-citation:
+  type: article            # conference-paper for proceedings
+  title: "<Paper title>"
+  authors:
+    - family-names: "<Family>"
+      given-names: "<Given>"
+  journal: "<Venue>"       # collection-title for conference-paper
+  year: <year>
+  doi: "<doi, if any>"

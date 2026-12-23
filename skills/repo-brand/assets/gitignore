@@ -1,0 +1,4 @@
+# Every brand file is committed, generated outputs included, so the whole
+# tree can be fetched from GitHub without a build. Only the generator's
+# staging directories stay out of git.
+.build-*/

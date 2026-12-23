@@ -1,0 +1,2 @@
+# Backticks inside single quotes are literal Markdown in grep patterns.
+disable=SC2016

@@ -12,6 +12,7 @@
   <a href="../../LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-blue"></a>
   <a href="https://github.com/luhanghong/skills/releases"><img alt="Release" src="https://img.shields.io/github/v/release/luhanghong/skills"></a>
   <a href="https://github.com/luhanghong/skills/actions/workflows/check.yml"><img alt="check" src="https://github.com/luhanghong/skills/actions/workflows/check.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/luhanghong/skills/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/luhanghong/skills"></a>
   <a href="https://agentskills.io"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent%20Skills-open%20format-8250df"></a>
   <a href="#-快速开始"><img alt="Claude Code plugins" src="https://img.shields.io/badge/Claude%20Code-plugins-D97757?logo=claude&logoColor=white"></a>
   <!-- Reserved badge: uncomment once skills.sh lists this repository.

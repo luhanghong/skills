@@ -22,7 +22,7 @@
       "svg/mark": [32, 64, 128, 256, 512, 1024],
       "svg/wordmark": [1200, 2400],
       "svg/lockup": [1200, 2400],
-      "svg/icon": [32, 180, 192, 512],
+      "svg/icon": [512],
       "svg/banner": [],
       "svg/social": ["native"]
     },

@@ -139,7 +139,6 @@ Most tools also run a skill by name, for example `/git-commit` in Claude Code
 | --- | --- |
 | What changed in each version | [`CHANGELOG.md`](CHANGELOG.md) |
 | Layout, commands, and skill authoring rules | [`AGENTS.md`](AGENTS.md) |
-| Terms every skill shares, such as when it asks | [`shared/terms.md`](shared/terms.md) |
 | Commit format and workflow | [`.gitmessage`](.gitmessage) |
 
 ## 🤝 Contributing

@@ -1,6 +1,6 @@
 #!/bin/sh
 # List untracked or ignored files that a merge of <source-ref> into
-# <target-ref> would overwrite. git-merge step 7 runs it after checking out
+# <target-ref> would overwrite. git-merge runs it after checking out
 # the target:
 #
 #   sh "<skill-dir>/scripts/files-in-the-way.sh" <target-ref> <source-ref>

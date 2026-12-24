@@ -37,7 +37,6 @@ sh scripts/check.sh
 
 - **技能编写**：遵循 [`AGENTS.md`](../../AGENTS.md)（Skill authoring），其中大部分由 `scripts/check.sh` 检查。
 - **测试行为**：至少在一个 agent 工具中运行改动后的技能，并在 pull request 中说明你的请求和技能的实际行为。
-- **共享术语**：修改 `shared/`，不要修改技能中的 `references/terms.md` 副本，然后运行 `scripts/sync-shared.sh`。
 - **插件**：新技能要列入 `.claude-plugin/marketplace.json`，并且只使用或运行同一插件中的技能。
 - **文档同步更新**：在同一个 pull request 中更新 README、`CHANGELOG.md`（Unreleased）和 `docs/i18n/` 中的翻译。如果你不会中文，请说明，由维护者更新这些文件。
 - **AI 辅助**：可以使用，但你要对提交的内容负责，请先阅读并测试。

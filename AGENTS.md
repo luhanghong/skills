@@ -11,13 +11,11 @@ such as Claude Code, Codex, Gemini CLI, and OpenCode.
 
 ## Commands
 
-- `sh scripts/check.sh`: validate the skill set (frontmatter, sizes, the
-  shared terms line, ASCII, reference contents lists, script syntax, shared
-  copies in sync, assets free of user-level names), the plugin lists, and the
-  root git files against `skills/repo-init/assets/`. Run it before every
+- `sh scripts/check.sh`: validate the skill set (frontmatter, sizes,
+  ASCII, reference contents lists, script syntax, the two copies of the secret
+  scanner, assets free of user-level names), the plugin lists, and the root
+  git files against `skills/repo-init/assets/`. Run it before every
   commit; CI runs it too.
-- `sh scripts/sync-shared.sh`: copy `shared/*` into every skill's
-  `references/`. Run it after editing anything in `shared/`.
 - `sh scripts/deps.sh <skill...>`: list a skill and what it depends on.
 - `shellcheck -s sh -S warning scripts/*.sh skills/*/scripts/*.sh`: lint, as
   CI does.
@@ -32,7 +30,6 @@ directory; they locate the repository from their own path.
 
 ```
 skills/<name>/SKILL.md            the skills, one directory each
-shared/                           sources copied into every references/
 .claude-plugin/marketplace.json   the plugins and their skills
 scripts/                          maintenance scripts
 assets/brand/                     logo files, their generator, and the guide
@@ -43,8 +40,6 @@ assets/brand/                     logo files, their generator, and the guide
   Plugins group them only in `marketplace.json`, by name prefix: `git-*` in
   `git-skills`, `hf-*` in `hf-skills`, `repo-*` in `repo-skills`. Their
   source is `./skills`, so installing one copies no other repository files.
-- `skills/*/references/terms.md` files are generated from `shared/terms.md`.
-  Never edit a copy; edit the source and run `scripts/sync-shared.sh`.
 
 ## Conventions
 
@@ -79,67 +74,58 @@ release with a new version.
 
 ## Skill authoring
 
-Skills must run under any agent tool, so they follow these rules:
+Write for a capable model. A skill holds what the agent would get wrong
+without it; everything else costs context and crowds out judgment.
 
-- Frontmatter requires `name` and `description`. The only optional field
-  allowed is `compatibility` (Agent Skills specification, at most 500
-  characters), for environment needs such as network access or an installed
-  program. Frontmatter must be valid YAML: quote a value, or use a block
-  scalar such as `>-`, when it contains `: `.
-- The description is written in the third person ("Creates ...") and says
-  what the skill does, when to use it (the user's trigger phrases), and
-  which sibling to use instead where two could match. Gate and policy
-  detail stays in the body. It contains no `<` or `>`: Anthropic's skill
-  upload rejects them.
-- Size follows the Agent Skills specification: `name` at most 64
-  characters and equal to its directory name, `description` at most 1024
-  characters and about 100 tokens, and SKILL.md under 500 lines with a body
-  under 5000 tokens. Keep each body under 4500 tokens as the o200k
-  tokenizer counts them, since other tokenizers count more (check.sh does
-  not measure tokens). Move detail an agent needs only at one step into
-  `references/`, and name the file at that step; gates and Hard rules stay
-  in SKILL.md.
-- References are one level deep: a reference does not send the agent to a
-  second reference; when a step needs two files, SKILL.md names both. A
-  reference over 100 lines starts, after its title, with a `## Contents`
-  list of its sections. The reasons behind a design live in
-  `references/rationale.md`, read when the user asks why, never in
-  SKILL.md.
-- A multi-line program the agent must run unchanged is a script in
-  `scripts/` (POSIX `sh`, `set -eu`, a usage comment, errors on stderr,
-  documented exit codes), run as `sh "<skill-dir>/scripts/<name>.sh"`.
-- State facts without time-relative words ("now", "currently", a month and
-  year); name the version a version-dependent fact holds for.
-- Skills need git 2.22 or later and a POSIX shell.
-- Every SKILL.md begins its Procedure with this line: "Terms such as choice
-  question, independent reads, invoke, and suggest follow
-  `references/terms.md`; in a non-interactive session every gate ends this
-  skill." The terms themselves live in `shared/terms.md`; extend them there.
-- Name capabilities as `shared/terms.md` defines them, never a specific
-  tool's feature or tool names.
-- A skill may use another skill's file only through a path relative to its
-  own directory (`` `../<skill>/...` ``), and may run another skill only by
-  writing invoke `` `<skill>` ``. Write both forms exactly so, in
-  backticks: `scripts/deps.sh` finds dependencies by these patterns.
-- Each plugin installs alone, so a skill uses or runs only skills of its own
-  plugin; naming a skill of another plugin with suggest is fine.
-  `scripts/check.sh` enforces this. `git-commit` and `hf-upload` therefore
-  each carry the sensitive-content rules; change both copies together.
-- Files a skill writes into projects live in its `assets/` directory, named
-  without a leading dot and never as an instruction file (`gitignore`,
-  `agents-md.md`), so they neither act as git files nor load as agent
-  instructions inside this repository. `skills/repo-init/assets/` is
-  canonical for the baseline git files; this repository's own
-  `.gitattributes`, `.gitmessage`, and `.gitignore` are instances of it, and
-  `scripts/check.sh` checks that they stay in step.
-- Whatever a skill leaves in a project (files, drafted text, commit, merge,
-  and tag messages) is project content as `shared/terms.md` defines it: it
-  names a skill only when the project tracks that skill, and the agent home
-  or another user-level path only when the project's files are about it,
-  so a project on a machine with this set installed carries nothing
-  user-level. The skills that write project text have a Hard rule citing
-  it, and `scripts/check.sh` fails when an asset names a skill of the set
-  or `~/.agents`.
-- A skill does not assume it lives in the repository it works on. Paths to
-  its own files resolve against the skill directory; paths to the project's
-  files (`.gitmessage`, `AGENTS.md`) resolve against the project's toplevel.
+- **Keep** the decisions this set makes (names, formats, defaults), the
+  moments that need the user's consent, and facts that surprise: a flag that
+  silently loses a file, a service that reports errors as success.
+- **Leave out** what the agent knows, such as ordinary git usage, how to ask a
+  question, or how to phrase an error, and steps whose order does not matter.
+- **Give the reason** with a rule, in the same sentence, so the agent can judge
+  a case the rule did not foresee. State each rule once, where it applies.
+- **Be exact only where it is fragile**: a command with a non-obvious flag, a
+  destructive step, a required format. Elsewhere, state the goal.
+- **Before adding a rule**, name the failure it prevents. When a model stops
+  making that mistake, remove the rule.
+
+A gate is worth its interruption when the action is hard to undo, reaches
+other people, or goes beyond the request. Say what the answer must name, and
+stop when the user cannot answer. Everything else runs, and the report gives
+the undo.
+
+Format:
+
+- Frontmatter holds `name`, `description`, and, for real environment needs,
+  `compatibility`. It must be valid YAML: use a block scalar such as `>-` for a
+  value that contains `: `.
+- The description says in the third person what the skill does, when to use it
+  (the user's phrases), and which sibling to use instead. About 100 tokens,
+  without `<` or `>`, which Anthropic's skill upload rejects.
+- Aim for a SKILL.md body under 1000 tokens. Move what only some runs need into
+  `references/`, one level deep, and say when to read it. A reference over 100
+  lines starts with a `## Contents` list.
+- Bundle a script in `scripts/` when the agent would otherwise rebuild the same
+  tricky logic on each run: POSIX `sh`, `set -eu`, a usage comment, documented
+  exit codes.
+- The skills run under any agent tool, so name no tool's own features. They
+  need git 2.22 or later.
+- State facts without time-relative words, and name the version a
+  version-dependent fact holds for.
+
+Boundaries:
+
+- A skill reaches another only as `` `../<skill>/...` `` for a file or invoke
+  `` `<skill>` `` to run it, written exactly so, because `scripts/deps.sh` reads
+  these patterns. Both stay within a plugin, since each plugin installs alone;
+  suggesting a skill of another plugin is fine. For that reason `git-commit`
+  and `hf-upload` each carry `scan-secrets.sh`; change both copies together.
+- What a skill leaves in a project (files, commit and tag messages) names no
+  skill or user-level path the project does not hold, so that it reads the same
+  on any machine.
+- Files a skill writes into projects live in its `assets/`, without a leading
+  dot and never as an instruction file, so they have no effect here.
+  `skills/repo-init/assets/` is canonical for the baseline git files, and this
+  repository's own copies stay in step with it.
+- Paths to a skill's own files resolve against its directory; paths to the
+  project's files, against the project's toplevel.

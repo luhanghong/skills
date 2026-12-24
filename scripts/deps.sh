@@ -17,7 +17,7 @@ case "${1:-}" in --direct) direct=1; shift ;; esac
 [ $# -ge 1 ] || { echo "usage: $0 [--direct] <skill...>" >&2; exit 2; }
 
 direct_deps() {
-  find "$root/skills/$1" -name '*.md' ! -name terms.md -exec cat {} + | {
+  find "$root/skills/$1" -name '*.md' -exec cat {} + | {
     grep -oE '`\.\./[a-z0-9-]+/|[Ii]nvok(e|es|ed|ing) `[a-z0-9-]+`' || true
   } | sed 's|^`\.\./||; s|/$||; s|^[Ii]nvok[a-z]* `||; s|`$||' | sort -u
 }

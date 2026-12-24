@@ -60,8 +60,8 @@ assets/brand/                     logo files, their generator, and the guide
 ## Releases
 
 The whole set shares one version, `vX.Y.Z`. Renaming or removing a skill, or
-changing what a skill does without asking, is a breaking change; before 1.0.0
-it raises the minor version.
+changing what a skill does without asking the user first, is a breaking change;
+before 1.0.0 it raises the minor version.
 
 1. In a pull request, rename the Unreleased section of `CHANGELOG.md` to the
    version and date, add a new empty one, and update the links at the end.
@@ -108,8 +108,9 @@ Format:
 - Bundle a script in `scripts/` when the agent would otherwise rebuild the same
   tricky logic on each run: POSIX `sh`, `set -eu`, a usage comment, documented
   exit codes.
-- The skills run under any agent tool, so name no tool's own features. They
-  need git 2.22 or later.
+- The skills run under any agent tool, so depend on no tool's own features, and
+  name a tool only for a fact about which files it reads. They need git 2.22 or
+  later.
 - State facts without time-relative words, and name the version a
   version-dependent fact holds for.
 

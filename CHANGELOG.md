@@ -6,6 +6,8 @@ Notable changes to this project. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-24
+
 ### Changed
 
 - Every skill is rewritten for capable models: it keeps the decisions, the
@@ -37,5 +39,6 @@ Notable changes to this project. The format follows
 - `repo-skills` plugin: `repo-init`, `repo-docs`, `repo-brand`, and
   `repo-env-py`.
 
-[Unreleased]: https://github.com/luhanghong/skills/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/luhanghong/skills/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/luhanghong/skills/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/luhanghong/skills/releases/tag/v0.1.0

@@ -32,9 +32,12 @@ geometric sans serif, beside or over <visual idea>. Aspect 2:1 (1280x640),
 
 ## Filing
 
-* Vector files go to `svg/<element>/`. A raster-only result goes to `source/`, and the SVG is redrawn or traced from it and simplified.
-* A master SVG has no `<text>`, `<image>`, `<script>`, `<foreignObject>`, or external link.
+* Look at the artwork: it shows the right name, and it is not blank or cropped.
+* An SVG goes to `svg/<element>/` when it has a `viewBox` and a `<title>`, and no `<text>`, `<image>`, `<script>`, `<foreignObject>`, or external link.
+* Anything else, a raster-only result included, goes to `source/` until it is fixed, redrawn, or traced. Tell the user what it lacks. A blank or wrong file stays where it is.
 
 ## Exports at Kit level
 
-Only on request, with an installed tool, after listing the files that would be overwritten. `rsvg-convert` and Inkscape both write PNG and PDF; `magick favicon-32.png favicon-16.png favicon.ico` builds the icon. On Windows, `convert` is a disk utility, not ImageMagick.
+Only on request. Sizes are in `references/architecture.md` (Artwork) and in `export.png` of `assets/brand.config.json`. Export only from an SVG that exists, and do not compose a missing one. Write the files that do not exist, and ask before replacing one that does, because an export may have been retouched by hand.
+
+Any tool at hand will do. `rsvg-convert` and Inkscape both write PNG and PDF. For `favicon.ico`, render 32 and 16 px and pack them with `magick favicon-32.png favicon-16.png favicon.ico` or an image library such as Pillow. On Windows, `convert` is a disk utility, not ImageMagick. When there is no tool, say which one is missing instead of installing it.

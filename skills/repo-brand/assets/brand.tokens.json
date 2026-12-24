@@ -42,9 +42,13 @@
       "family": {
         "$type": "fontFamily",
         "$description": "PLACEHOLDER: the wordmark typeface; artwork is outlined, so this records the source only.",
-        "$value": ["Inter", "sans-serif"]
+        "$value": ["[TODO: wordmark typeface]"]
       },
-      "weight": { "$type": "fontWeight", "$value": 700 }
+      "weight": {
+        "$type": "fontWeight",
+        "$description": "PLACEHOLDER: the wordmark weight.",
+        "$value": 700
+      }
     }
   },
   "size": {

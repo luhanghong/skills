@@ -1,5 +1,6 @@
 # <Project Name> brand identity
 
+<!-- Show the lockup, or the mark while there is no lockup; delete this block while there is neither. -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="svg/lockup/lockup-horizontal-dark.svg">
   <img alt="<Project Name>" src="svg/lockup/lockup-horizontal-light.svg" height="72">
@@ -18,6 +19,8 @@ hand.
 <What the mark shows and why: two or three sentences a newcomer can repeat.>
 
 ## Elements
+
+<!-- Keep only the rows of files that exist, here and under Applying the identity. -->
 
 | Path | Contents |
 | --- | --- |
@@ -47,7 +50,7 @@ and `white` are single color, for one-color print, engraving, and stamps;
   appear>.
 - **Do not** stretch, rotate, recolor, outline, add effects to, or rebuild
   the mark or the name in another typeface, and do not place the color
-  renditions on backgrounds that fail the contrast table.
+  renditions on backgrounds with less contrast than stated under Color.
 
 ## Color
 
@@ -87,9 +90,10 @@ text. The artwork is outlined, so no font file is needed to show it.>
 <one command that rebuilds every output>
 ```
 
-Requires <runtime and tools>. Every output is committed, so nobody needs
-the build to use the identity; commit rebuilt outputs together with the
-token, config, or source change that produced them.
+Artwork in `source/` names its color tokens as <notation>. Requires <runtime
+and tools>. Every output is committed, so nobody needs the build to use the
+identity; commit rebuilt outputs together with the token, config, or source
+change that produced them.
 
 ## License
 

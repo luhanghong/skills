@@ -20,15 +20,15 @@ For an existing repo, pin the tip of `main` and read the digests at that revisio
 
 ## Fetch script
 
-Copy `../hf-download/assets/fetch_weights.py` (relative to the skill's directory) into the project, usually `<package>/scripts/`, and set its three default paths. It downloads through the cache, copies flat by basename, verifies each digest, skips files that already match, and exits 1 on any problem. It needs `huggingface_hub` and `PyYAML`, so add both to the project's dependencies. It must never prompt, because CI runs it.
+Copy `../hf-download/assets/fetch_weights.py` (relative to the skill's directory) into the project, usually `<package>/scripts/`, and set `REPO_ROOT`, `CONFIG_PATH`, and `DEST_DIR` to the project's layout; the first counts directories up from the script. It downloads through the cache, copies flat by basename, verifies each digest, skips files that already match, and exits 1 on any problem. It needs `huggingface_hub` and `PyYAML`, so add both to the project's dependencies. It must never prompt, because CI runs it.
 
 ## Check at startup
 
-Before the consumer opens a file, compare its digest with the manifest entry of the same basename, and exit with a message to run the fetch script when it is missing or different. Import `_sha256_of` and `CONFIG_PATH` from the fetch script instead of duplicating them. Put the check where the path is resolved, inside the feature flag for an optional model, and let a custom path that is not in the manifest pass.
+Before the consumer opens a file, compare its digest with the manifest entry of the same basename, and exit with a message to run the fetch script when it is missing or different. Lowercase the manifest digest first, as the fetch script does. Import `_sha256_of` and `CONFIG_PATH` from the fetch script instead of duplicating them, which needs an `__init__.py` beside it. Put the check where the path is resolved, inside the feature flag for an optional model, and let a custom path that is not in the manifest pass.
 
 ## Ignore rule
 
-Ignore the download directory in the same change that adds the fetch script. Anchor it (`/<package>/models/`), since a bare `models/` would also hide source packages of that name.
+Ignore the download directory in the same change that adds the fetch script. Anchor it (`/<package>/models/`), since a bare `models/` would also hide source packages of that name. At the top level of a setuptools project without a package list, a filled download directory breaks the build (`Multiple top-level packages discovered`), so set `[tool.setuptools.packages.find] include = ["<package>*"]`.
 
 ## Where it runs
 

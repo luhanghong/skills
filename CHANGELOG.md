@@ -6,6 +6,30 @@ Notable changes to this project. The format follows
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-25
+
+### Changed
+
+- `hf-setup` creates a repo without asking again when the request settles the
+  whole design and asks for the repo.
+- `hf-download` checks the total size and the free disk space before a large
+  download, and tries the other repo type after a 404.
+- `hf-upload` asks about an id that resolves under no type, instead of treating
+  it as a new repo.
+
+### Fixed
+
+- `hf-upload` reads a root `.gitignore` in the repo before it commits, because
+  matching files are dropped without a warning, and compares the result with
+  the plan.
+- `hf-upload` names `upload_folder` for large folders on `huggingface_hub` 2.x,
+  which no longer has `upload_large_folder`.
+- `hf-download` explains the 401 of a private repo when logged out.
+- The startup check of `hf-setup` accepts uppercase digests, as the fetch script
+  does.
+- `hf-setup` keeps a filled download directory from breaking a setuptools
+  build.
+
 ## [0.2.1] - 2026-12-24
 
 ### Changed
@@ -58,7 +82,8 @@ Notable changes to this project. The format follows
 - `repo-skills` plugin: `repo-init`, `repo-docs`, `repo-brand`, and
   `repo-env-py`.
 
-[Unreleased]: https://github.com/luhanghong/skills/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/luhanghong/skills/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/luhanghong/skills/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/luhanghong/skills/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/luhanghong/skills/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/luhanghong/skills/releases/tag/v0.1.0

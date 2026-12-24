@@ -29,17 +29,17 @@ Infer the design from the request and the files, and ask only for what has no sa
 | Visibility | private, unless the user asked for a public release |
 | Layout | flat; subfolders when several modules share the repo |
 
-**Always show the whole design and ask before creating the repo**, marking what was defaulted. Consumers will pin the name, a deleted name stays reserved for a while, and visibility decides who can read the files. If the user cannot answer, stop.
+**Show the whole design and ask before creating the repo**, marking what was defaulted, unless the request itself settles every row and asks for the repo. Consumers will pin the name, a deleted name stays reserved for a while, and visibility decides who can read the files. If the user cannot answer, stop.
 
 ## Create
 
-Use `hf repos create <owner>/<name> --type <type> --private` when the active token may create repos under that owner; otherwise the user creates it at `https://huggingface.co/new`. Pass `--private` or `--public` explicitly, because the owner's default is usually public. The CLI sets no license, so add `license: <id>` to the README metadata. Before uploading anything, confirm that `repo_info().private` matches the design.
+Use `hf repos create <owner>/<name> --type <type> --private` when the active token may create repos under that owner; otherwise the user creates it at `https://huggingface.co/new`. Pass `--private` or `--public` explicitly, because the owner's default is usually public. The CLI sets no license and writes no README, so the first upload adds a short `README.md` with `license: <id>` in its metadata. Before uploading anything, confirm that `repo_info().private` matches the design.
 
 ## Tokens
 
-Two fine-grained tokens, both limited to this repo, so that a leaked deployment credential cannot write. The user creates them at `https://huggingface.co/settings/tokens`:
+Two fine-grained tokens, both limited to this repo, so that a leaked deployment credential cannot write. A login that is already there and may write is enough for the upload; recommend these tokens in the report. The user creates them at `https://huggingface.co/settings/tokens`:
 
-* `<repo>-dev`: Write, for this workstation. The user runs `hf auth login --force --format human` in their own terminal and pastes it. On 2.x they pick `Paste an access token`, because the browser login stores an account-wide token instead. `HfApi().whoami()["auth"]["accessToken"]["displayName"]` shows which token is active.
+* `<repo>-dev`: Write, for this workstation. The user runs `hf auth login --force --format human` in their own terminal and pastes it. On 2.x they pick `Paste an access token`, because the browser login stores an account-wide token instead. `HfApi().whoami()["auth"]["accessToken"]["displayName"]` shows which token is active, and `role` beside it whether that token is fine-grained.
 * `<repo>-deploy`: Read, for CI, robots, and teammates of a private repo. It lives in a secret store and arrives as `HF_TOKEN`.
 
 A token never appears in the chat, a file, or a command, `hf auth login --token` included. If an organization is missing from the token page, its admin has to allow fine-grained tokens.
@@ -52,4 +52,4 @@ Invoke `hf-upload` with the repo id, type, layout, and whether a manifest will p
 
 When a project consumes the files, read `references/integration.md` and wire them in: a manifest with the SHA and digests, a fetch script, a check at startup, and an ignore rule. Write these without asking, since git tracks them, and edit existing files instead of replacing them.
 
-The setup is done when the fetch script succeeds on a fresh checkout and the consumer starts.
+The setup is done when the fetch script succeeds on a fresh checkout, or on a copy without the ignored files, and the consumer starts.

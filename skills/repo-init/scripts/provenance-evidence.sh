@@ -2,7 +2,7 @@
 # Print the evidence a fresh start (rm -rf .git) would destroy that plain
 # git log commands do not show: local branch and tag names origin lacks,
 # and submodule repositories stored inside .git with their local-only
-# commits (repo-init step 2, references/provenance.md). Read-only.
+# commits. repo-init runs it before asking about a fresh start. Read-only.
 #
 # Usage: sh provenance-evidence.sh
 #   Run from the repository toplevel. Takes no arguments.

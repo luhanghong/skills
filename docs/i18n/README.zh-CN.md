@@ -122,7 +122,6 @@ npx skills add luhanghong/skills -y --skill "git-*"  # one group
 | --- | --- |
 | 各版本的变化 | [`CHANGELOG.md`](../../CHANGELOG.md) |
 | 目录结构、命令与技能编写规则 | [`AGENTS.md`](../../AGENTS.md) |
-| 所有技能共用的术语，例如何时询问 | [`shared/terms.md`](../../shared/terms.md) |
 | 提交格式与工作流 | [`.gitmessage`](../../.gitmessage) |
 
 ## 🤝 参与贡献

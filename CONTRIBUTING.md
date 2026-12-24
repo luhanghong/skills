@@ -53,8 +53,6 @@ the agent a request the skill should handle.
   `scripts/check.sh` enforces much of it.
 - **Test the behavior**: run the changed skill in at least one agent tool and
   say in the pull request what you asked and what it did.
-- **Shared terms**: edit `shared/`, never a skill's `references/terms.md`
-  copy, then run `scripts/sync-shared.sh`.
 - **Plugins**: list a new skill in `.claude-plugin/marketplace.json`, and use
   or run only skills of the same plugin.
 - **Docs move with the change**: update README, `CHANGELOG.md` (Unreleased),

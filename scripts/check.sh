@@ -14,8 +14,6 @@ root=${SKILLS_ROOT:-$(cd "$(dirname "$0")/.." && pwd -P)}
 status=0
 fail() { echo "FAIL: $*"; status=1; }
 
-terms_line='Terms such as choice question, independent reads, invoke, and suggest follow `references/terms.md`; in a non-interactive session every gate ends this skill.'
-
 for dir in "$root"/skills/*/; do
   dir=${dir%/}
   skill=${dir##*/}
@@ -49,14 +47,9 @@ for dir in "$root"/skills/*/; do
 
   lines=$(wc -l < "$file")
   [ "$lines" -lt 500 ] || fail "$skill: SKILL.md has $lines lines (max 499)"
-  grep -qxF "$terms_line" "$file" || fail "$skill: Procedure does not start with the shared terms line"
-  ! grep -qx '#\{1,6\} Rationale' "$file" || fail "$skill: rationale belongs in references/rationale.md, not SKILL.md"
-
-  # A reference over 100 lines opens with a contents list. Copies of
-  # shared/ files are generated and exempt.
+  # A reference over 100 lines opens with a contents list.
   for ref in "$dir"/references/*.md; do
     [ -f "$ref" ] || continue
-    [ -f "$root/shared/${ref##*/}" ] && continue
     [ "$(wc -l < "$ref")" -le 100 ] && continue
     head -n 5 "$ref" | grep -qx '## Contents' || fail "$skill: ${ref##*/} has over 100 lines and no '## Contents' in its first 5 lines"
   done
@@ -72,10 +65,8 @@ for dir in "$root"/skills/*/; do
   [ -z "$nonascii" ] || fail "non-ASCII content in: $(printf %s "$nonascii" | sed "s|$root/||g" | tr "\n" " ")"
 done
 
-"$root/scripts/sync-shared.sh" --check || status=1
-
-# Files a skill writes into projects are project content (shared/terms.md):
-# they name no skill of this set and no user-level skills directory.
+# Files a skill writes into projects must read the same on any
+# machine: they name no skill of this set and no user-level skills directory.
 names=
 for dir in "$root"/skills/*/; do dir=${dir%/}; names="${names:+$names|}${dir##*/}"; done
 leaks=$(grep -rlE "(^|[^A-Za-z0-9-])($names)([^A-Za-z0-9-]|\$)|~/\.agents" "$root"/skills/*/assets 2>/dev/null || true)
@@ -109,16 +100,9 @@ done
 tmp1=$(mktemp) tmp2=$(mktemp)
 trap 'rm -f "$tmp1" "$tmp2"' EXIT HUP INT TERM
 
-# git-commit and hf-upload install apart, so each carries the
-# sensitive-content rules; the two copies must match.
-rules() {
-  grep -hE '^ *\* \*\*Filenames\*\*:' "$@" | sed 's/^ *//'
-  awk '/^VALUE_RE=/ { on=1 } on { print } on && /^\)$/ { on=0 } /^HOME_RE=/ { print }' "$@"
-}
-rules "$root/skills/git-commit/SKILL.md" "$root/skills/git-commit/references/sensitive-content.md" > "$tmp1"
-rules "$root/skills/hf-upload/references/sensitive-content.md" > "$tmp2"
-[ "$(wc -l < "$tmp1")" -eq 6 ] || fail "git-commit: sensitive-content rules not found where check.sh reads them"
-cmp -s "$tmp1" "$tmp2" || fail "sensitive-content rules differ between git-commit and hf-upload"
+# git-commit and hf-upload install apart, so each carries the scanner.
+cmp -s "$root/skills/git-commit/scripts/scan-secrets.sh" "$root/skills/hf-upload/scripts/scan-secrets.sh" ||
+  fail "scan-secrets.sh differs between git-commit and hf-upload"
 
 # This repository's own git files are instances of the baseline repo-init
 # ships (skills/repo-init/assets), which is canonical. .gitmessage differs

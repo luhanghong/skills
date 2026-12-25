@@ -45,7 +45,8 @@ assets/brand/                     logo files, their generator, and the guide
 
 - Commits and branches follow `.gitmessage`: `github-flow`, branch names per
   Variant C. Every change reaches `main` through a pull request, which lands
-  as one squash commit titled like the pull request.
+  as a merge commit titled like the pull request. All its commits stay in the
+  history of `main`, so tidy the branch before review.
 - Repository files are English and ASCII only; `scripts/check.sh` enforces
   this for skills. The exceptions are `README.md`, `CONTRIBUTING.md`, and
   their translations in `docs/i18n/<NAME>.<locale>.md`. Each translation
@@ -65,7 +66,7 @@ before 1.0.0 it raises the minor version.
 
 1. In a pull request, rename the Unreleased section of `CHANGELOG.md` to the
    version and date, add a new empty one, and update the links at the end.
-2. After it lands, tag that commit on `main` with an annotated tag and push
+2. After it lands, tag its merge commit on `main` with an annotated tag and push
    the tag.
 3. Publish a GitHub release from the tag with the section as its notes.
 

@@ -42,8 +42,9 @@ the agent a request the skill should handle.
    `.gitmessage`, Branch Types).
 2. Commit one logical change at a time. Use the `.gitmessage` format,
    `<type>(<scope>): <subject>`, with the skill as the scope.
-3. Open a pull request against `main`. Give it a title in the same format:
-   the pull request is squashed into one commit with that title.
+3. Open a pull request against `main`. Give it a title in the same format: it
+   becomes the title of the merge commit. Your commits stay in the history as
+   they are, so fold fixups into the commits they fix before review.
 4. CI must pass and the maintainer must approve before it is merged. Split
    unrelated changes into separate pull requests.
 

@@ -1,4 +1,4 @@
-<!-- The title becomes the commit on main: <type>(<scope>): <subject> -->
+<!-- The title becomes the merge commit on main: <type>(<scope>): <subject> -->
 
 ## What and why
 

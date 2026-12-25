@@ -52,6 +52,7 @@
       "source": "./skills",
       "strict": false,
       "skills": [
+        "./task-reframe",
         "./task-restate",
         "./task-sharpen"
       ]

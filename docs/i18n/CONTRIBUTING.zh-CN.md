@@ -30,7 +30,7 @@ sh scripts/check.sh
 
 1. Fork 仓库，从 `main` 创建短期分支，命名为 `<type>/<short-desc>`（例如 `bugfix/merge-message`；类型见 `.gitmessage` 的 Branch Types）。
 2. 每次提交只包含一个逻辑改动，使用 `.gitmessage` 的格式 `<type>(<scope>): <subject>`，以技能名作为 scope。
-3. 向 `main` 提交 pull request，标题使用同样的格式：合并时会压缩为一个以该标题命名的提交。
+3. 向 `main` 提交 pull request，标题使用同样的格式，它会成为合并提交的标题。你的提交会原样保留在历史中，因此请在评审前把修补提交并入它们所修正的提交。
 4. CI 通过并经维护者批准后才会合并。互不相关的改动请拆成多个 pull request。
 
 ## 改动规则

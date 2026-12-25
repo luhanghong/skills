@@ -6,6 +6,8 @@ Notable changes to this project. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-26
+
 ### Added
 
 - `task-skills` plugin, for use before the work starts: `task-restate` says a
@@ -88,7 +90,8 @@ Notable changes to this project. The format follows
 - `repo-skills` plugin: `repo-init`, `repo-docs`, `repo-brand`, and
   `repo-env-py`.
 
-[Unreleased]: https://github.com/luhanghong/skills/compare/v0.2.2...HEAD
+[Unreleased]: https://github.com/luhanghong/skills/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/luhanghong/skills/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/luhanghong/skills/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/luhanghong/skills/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/luhanghong/skills/compare/v0.1.0...v0.2.0

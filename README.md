@@ -78,6 +78,7 @@ projects.
 /plugin install git-skills@luhanghong-skills
 /plugin install hf-skills@luhanghong-skills
 /plugin install repo-skills@luhanghong-skills
+/plugin install task-skills@luhanghong-skills
 ```
 
 Use either the CLI or the plugins in a given tool, or every skill is listed twice.
@@ -97,6 +98,7 @@ Ask in your own words; the agent picks the skill from its description.
 | "upload these weights to HF" | `hf-upload` |
 | "set up this repo" | `repo-init` |
 | "write a README" | `repo-docs` |
+| "before you start, tell me what you think I want" | `task-restate` |
 
 Most tools also run a skill by name, for example `/git-commit` in Claude Code
 (`/git-skills:git-commit` when installed as a plugin).
@@ -132,6 +134,16 @@ Most tools also run a skill by name, for example `/git-commit` in Claude Code
 | [`repo-docs`](skills/repo-docs/SKILL.md) | Write README, CONTRIBUTING, LICENSE, and other front-page documents, with translations |
 | [`repo-brand`](skills/repo-brand/SKILL.md) | Organize logos, icons, and social previews under `assets/brand/` |
 | [`repo-env-py`](skills/repo-env-py/SKILL.md) | Create the Python environment the project declares (uv, venv, conda, or its own tool) |
+
+### task-skills
+
+These come before the work: they settle what to ask for and change no files.
+
+| Skill | Purpose |
+| --- | --- |
+| [`task-restate`](skills/task-restate/SKILL.md) | Say back what you want and what is only inferred, then wait for your answer |
+| [`task-sharpen`](skills/task-sharpen/SKILL.md) | Rewrite a prompt to ask for a deeper result, not a bigger task |
+| [`task-reframe`](skills/task-reframe/SKILL.md) | Teach the expert terms for what you are building, with sources, and rewrite your request in them |
 
 ## 📚 Documentation
 

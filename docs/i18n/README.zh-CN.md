@@ -63,6 +63,7 @@ npx skills add luhanghong/skills -y --skill "git-*"  # one group
 /plugin install git-skills@luhanghong-skills
 /plugin install hf-skills@luhanghong-skills
 /plugin install repo-skills@luhanghong-skills
+/plugin install task-skills@luhanghong-skills
 ```
 
 同一个工具里，CLI 和插件只用一种，否则每个技能会出现两次。
@@ -81,6 +82,7 @@ npx skills add luhanghong/skills -y --skill "git-*"  # one group
 | “把这些权重上传到 HF” | `hf-upload` |
 | “初始化这个仓库” | `repo-init` |
 | “写一份 README” | `repo-docs` |
+| “动手前先说说你觉得我想要什么” | `task-restate` |
 
 多数工具也支持按名称运行技能，例如在 Claude Code 中输入 `/git-commit`（以插件安装时为 `/git-skills:git-commit`）。
 
@@ -115,6 +117,16 @@ npx skills add luhanghong/skills -y --skill "git-*"  # one group
 | [`repo-docs`](../../skills/repo-docs/SKILL.md) | 编写 README、CONTRIBUTING、LICENSE 等首页文档及其翻译 |
 | [`repo-brand`](../../skills/repo-brand/SKILL.md) | 在 `assets/brand/` 下管理 logo、图标和社交预览图 |
 | [`repo-env-py`](../../skills/repo-env-py/SKILL.md) | 按项目声明创建 Python 环境（uv、venv、conda 或项目自带的工具） |
+
+### task-skills
+
+这些技能用在动手之前：先弄清要什么，不改动任何文件。
+
+| 技能 | 用途 |
+| --- | --- |
+| [`task-restate`](../../skills/task-restate/SKILL.md) | 复述你想要什么，标出哪些只是推断，然后等你答复 |
+| [`task-sharpen`](../../skills/task-sharpen/SKILL.md) | 改写 prompt，让它要求更深的结果，而不是更大的任务 |
+| [`task-reframe`](../../skills/task-reframe/SKILL.md) | 教你所做之事的专业术语并附来源，再用这些术语重写你的需求 |
 
 ## 📚 文档
 

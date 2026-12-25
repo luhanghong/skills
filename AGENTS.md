@@ -38,8 +38,9 @@ assets/brand/                     logo files, their generator, and the guide
 
 - `skills/` is flat, so sibling paths work however the skills are installed.
   Plugins group them only in `marketplace.json`, by name prefix: `git-*` in
-  `git-skills`, `hf-*` in `hf-skills`, `repo-*` in `repo-skills`. Their
-  source is `./skills`, so installing one copies no other repository files.
+  `git-skills`, `hf-*` in `hf-skills`, `repo-*` in `repo-skills`, `task-*` in
+  `task-skills`. Their source is `./skills`, so installing one copies no other
+  repository files.
 
 ## Conventions
 

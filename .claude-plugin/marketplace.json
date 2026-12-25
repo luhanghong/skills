@@ -45,6 +45,17 @@
         "./repo-env-py",
         "./repo-init"
       ]
+    },
+    {
+      "name": "task-skills",
+      "description": "Before the work starts: restate a task, sharpen the prompt for it, and learn the expert terms to ask for it.",
+      "source": "./skills",
+      "strict": false,
+      "skills": [
+        "./task-reframe",
+        "./task-restate",
+        "./task-sharpen"
+      ]
     }
   ]
 }

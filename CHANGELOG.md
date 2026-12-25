@@ -6,6 +6,12 @@ Notable changes to this project. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `task-skills` plugin, for use before the work starts: `task-restate` says a
+  request back and waits, `task-sharpen` rewrites a prompt, and `task-reframe`
+  teaches the expert terms for a request.
+
 ## [0.2.2] - 2026-12-25
 
 ### Changed

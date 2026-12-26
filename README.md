@@ -66,7 +66,7 @@ Install the skills per the README at https://github.com/luhanghong/skills
 ```sh
 npx skills add luhanghong/skills                     # choose skills and tools
 npx skills add luhanghong/skills -y --skill "*"      # all skills
-npx skills add luhanghong/skills -y --skill "git-*"  # one group
+npx skills add luhanghong/skills -y --skill "hf-*"   # one group
 ```
 
 With `-y`, skills go into the current project; add `-g` to have them in all your
@@ -96,6 +96,7 @@ Ask in your own words; the agent picks the skill from its description.
 | --- | --- |
 | "commit this" | `git-commit` |
 | "start a branch for the login fix" | `git-branch` |
+| "open a PR for this" | `github-pr` |
 | "upload these weights to HF" | `hf-upload` |
 | "set up this repo" | `repo-init` |
 | "write a README" | `repo-docs` |
@@ -117,6 +118,7 @@ Most tools also run a skill by name, for example `/git-commit` in Claude Code
 | [`git-pull`](skills/git-pull/SKILL.md) | Fast-forward a branch from origin |
 | [`git-push`](skills/git-push/SKILL.md) | Push a branch, with checks for protected branches and force pushes |
 | [`git-tag`](skills/git-tag/SKILL.md) | Create an annotated release tag, and push it on request |
+| [`github-pr`](skills/github-pr/SKILL.md) | Open a GitHub pull request, or update its title and description |
 
 ### hf-skills
 

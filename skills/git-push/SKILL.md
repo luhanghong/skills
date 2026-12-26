@@ -24,7 +24,7 @@ Add `-u` on the first push of the current branch. `--no-follow-tags` overrides a
 
 Show the commits and the exact command, and ask once when any of these holds. If the user cannot answer, stop.
 
-* **The branch is protected.** Ask even when the request named it, because a wrong push there cannot be taken back by force. The answer must name the direct push and the branch. A branch is protected when the repository's agent instructions, contributing guide, or GitHub rules send its changes through a pull request, which is then the alternative to offer. With nothing recorded, treat the default branch and `develop` as protected. Compare names ignoring case.
+* **The branch is protected.** Ask even when the request named it, because a wrong push there cannot be taken back by force. The answer must name the direct push and the branch. A branch is protected when the repository's agent instructions, contributing guide, or GitHub rules send its changes through a pull request, which is then the alternative to offer (`github-pr`). With nothing recorded, treat the default branch and `develop` as protected. Compare names ignoring case.
 * **The branch was deleted on origin** after an earlier push, usually because its pull request merged. Pushing re-creates it; deleting it with `git-branch` is often what the user wants.
 * **origin pushes somewhere else than it fetches** (`git remote get-url --push --all origin` names a different repository than `git remote get-url origin`). The comparison did not cover that server, so name it in the question.
 * **A force push would drop commits the user may not know about**: someone else's, or ones that only this fetch brought in. Name them, and offer to bring them into the branch first.

@@ -6,6 +6,11 @@ Notable changes to this project. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `github-pr` opens a GitHub pull request, or updates the title and
+  description of an open one, without AI attribution unless asked.
+
 ### Changed
 
 - **Breaking**: the git skills no longer depend on a `.gitmessage` file. They

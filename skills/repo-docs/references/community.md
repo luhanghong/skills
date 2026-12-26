@@ -36,7 +36,7 @@ From `assets/security.md`. Promise no response time, bounty, or safe harbor that
 
 ## CONTRIBUTING.md
 
-From `assets/contributing.md`, with commands from `AGENTS.md` or the manifests. Small projects keep the ways to contribute and the license. Research code asks for reproducible results and usually declines new features. Internal repositories say who may contribute and who reviews. Add a DCO or CLA section only when the user has one. Name `.gitmessage` when the repository has it.
+From `assets/contributing.md`, with commands from `AGENTS.md` or the manifests. Small projects keep the ways to contribute and the license. Research code asks for reproducible results and usually declines new features. Internal repositories say who may contribute and who reviews. Add a DCO or CLA section only when the user has one. Take the branching model, branch names, and commit format from what the repository records.
 
 ## TERMS.md
 

@@ -20,7 +20,6 @@
 ```sh
 git clone https://github.com/<you>/skills.git   # your fork
 cd skills
-git config commit.template .gitmessage
 sh scripts/check.sh
 ```
 
@@ -28,8 +27,8 @@ sh scripts/check.sh
 
 ## 工作流程
 
-1. Fork 仓库，从 `main` 创建短期分支，命名为 `<type>/<short-desc>`（例如 `bugfix/merge-message`；类型见 `.gitmessage` 的 Branch Types）。
-2. 每次提交只包含一个逻辑改动，使用 `.gitmessage` 的格式 `<type>(<scope>): <subject>`，以技能名作为 scope。
+1. Fork 仓库，从 `main` 创建短期分支，按 [Conventional Branch](https://conventionalbranch.org/) 命名，例如 `bugfix/merge-message`。
+2. 每次提交只包含一个逻辑改动，提交信息采用 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) 格式 `<type>(<scope>): <subject>`，以技能名作为 scope。
 3. 向 `main` 提交 pull request，标题使用同样的格式，它会成为合并提交的标题。你的提交会原样保留在历史中，因此请在评审前把修补提交并入它们所修正的提交。
 4. CI 通过并经维护者批准后才会合并。互不相关的改动请拆成多个 pull request。
 

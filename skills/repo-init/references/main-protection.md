@@ -4,11 +4,11 @@ A ruleset file that blocks deleting and force-pushing `main`, for administrators
 
 Copy one asset to `.github/rulesets/protect-main.json`:
 
-| Workflow | Contributors | Asset |
+| Branching model | Contributors | Asset |
 |---|---|---|
-| `trunk-solo` or unrecorded | any | `protect-main.json` |
-| `github-flow`, `git-flow` | several | `protect-main-pull-request.json` |
-| `github-flow`, `git-flow` | the user alone | `protect-main-pull-request-solo.json` |
+| trunk-based or unrecorded | any | `protect-main.json` |
+| GitHub flow, git-flow | several | `protect-main-pull-request.json` |
+| GitHub flow, git-flow | the user alone | `protect-main-pull-request-solo.json` |
 
 The solo variant exists because GitHub does not let authors approve their own pull request: with one required approval and no bypass, a lone maintainer could never merge. It lets the admin role bypass the rule on a pull request, but not push to `main` directly. Remove the bypass when others join.
 
@@ -24,4 +24,4 @@ Tell them:
 * With a pull request rule, a local merge can no longer be pushed to `main`.
 * Status checks belong in this ruleset once CI exists. `required_linear_history` does not fit, since it rejects merge commits.
 * A change made on GitHub is copied back into the file, without the exported `id`, `source`, and `source_type`.
-* Under `git-flow`, `develop` and `support/*` need their own ruleset.
+* Under git-flow, `develop` and `support/*` need their own ruleset.

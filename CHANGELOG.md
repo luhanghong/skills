@@ -6,6 +6,30 @@ Notable changes to this project. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking**: the git skills no longer depend on a `.gitmessage` file. They
+  follow the branching model and formats the repository records in `AGENTS.md`
+  or its contributing guide, and otherwise use Conventional Commits and
+  Conventional Branch. To migrate, state the branching model in `AGENTS.md`;
+  when you delete `.gitmessage`, also run `git config --unset commit.template`
+  in every clone, or `git commit` fails when it opens the editor.
+- **Breaking**: `git-branch` replaces `git-branch-create` and
+  `git-branch-delete`.
+- The default commit types are the eleven of commitlint's conventional preset.
+  `merge`, `deps`, `config`, `env`, `ui`, and `security` are gone, and
+  `git-merge` keeps git's own `Merge branch` title.
+- Commit bodies are free-form and wrapped at 72 columns.
+- `repo-init` ships a short `.gitignore` and adds the rules for the languages in
+  use from GitHub's templates, so that it no longer hides files such as
+  `tests/expected.out`.
+- `repo-init` ships a short `.gitattributes`. Source archives now include
+  `AGENTS.md` and the other development files.
+
+### Removed
+
+- `repo-init` no longer writes `.gitmessage` or sets `commit.template`.
+
 ## [0.3.0] - 2026-12-26
 
 ### Added

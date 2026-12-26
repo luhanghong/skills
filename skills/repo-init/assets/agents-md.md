@@ -14,8 +14,11 @@ only imports it.
 
 ## Conventions
 
-- Commits and branches follow `.gitmessage` (see its `Workflow:` and
-  `Adopted:` lines).
+- [TODO: branching model, one sentence: "GitHub flow: every change reaches
+  `main` through a pull request." or "Trunk-based: commit directly to
+  `main`."]
+- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
+  and branch names follow [Conventional Branch](https://conventionalbranch.org/).
 - `README.md` and `CONTRIBUTING.md` are canonical English; each translation
   in `docs/i18n/<NAME>.<locale>.md` changes in the same change set.
 - `.github/settings.yml` (the GitHub About panel) and

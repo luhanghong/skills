@@ -31,7 +31,7 @@
 ## ✨ 亮点
 
 - 🛡️ **该问的时候才问**：请求明确就直接执行；不可逆或出乎意料的步骤，例如推送到受保护分支、上传到公开仓库，会等你确认。
-- 🧭 **遵循你的仓库**：git 技能从项目的 `.gitmessage` 读取工作流、分支命名和提交格式；没有该文件时使用安全的默认值。
+- 🧭 **遵循你的仓库**：git 技能遵守项目在 `AGENTS.md` 或贡献指南中记录的分支模型和格式；没有记录时采用 [Conventional Commits](https://www.conventionalcommits.org) 和 [Conventional Branch](https://conventionalbranch.org)。
 - 🔌 **不限 agent 工具**：只用 Markdown 和 POSIX shell，不依赖特定工具的命令。
 - 📦 **分组独立**：技能按主题分组，只安装需要的即可。
 
@@ -51,7 +51,7 @@
 ```sh
 npx skills add luhanghong/skills                     # choose skills and tools
 npx skills add luhanghong/skills -y --skill "*"      # all skills
-npx skills add luhanghong/skills -y --skill "git-*"  # one group
+npx skills add luhanghong/skills -y --skill "hf-*"   # one group
 ```
 
 使用 `-y` 时，技能会装到当前项目；加上 `-g` 则对你的所有项目生效。
@@ -78,7 +78,8 @@ npx skills add luhanghong/skills -y --skill "git-*"  # one group
 | 你说 | 技能 |
 | --- | --- |
 | “提交这些改动” | `git-commit` |
-| “为登录修复开一个分支” | `git-branch-create` |
+| “为登录修复开一个分支” | `git-branch` |
+| “为这些改动开一个 PR” | `github-pr` |
 | “把这些权重上传到 HF” | `hf-upload` |
 | “初始化这个仓库” | `repo-init` |
 | “写一份 README” | `repo-docs` |
@@ -92,14 +93,14 @@ npx skills add luhanghong/skills -y --skill "git-*"  # one group
 
 | 技能 | 用途 |
 | --- | --- |
-| [`git-branch-create`](../../skills/git-branch-create/SKILL.md) | 从正确的基准创建命名规范的分支 |
-| [`git-branch-delete`](../../skills/git-branch-delete/SKILL.md) | 确认不会丢失提交后，删除本地和 origin 上已合并的分支 |
+| [`git-branch`](../../skills/git-branch/SKILL.md) | 从正确的基准创建命名规范的分支，或在确认不会丢失提交后删除分支 |
 | [`git-commit`](../../skills/git-commit/SKILL.md) | 扫描敏感内容、起草提交信息并提交，混杂的改动会拆分 |
 | [`git-fetch`](../../skills/git-fetch/SKILL.md) | 刷新 origin，并报告领先与落后情况 |
 | [`git-merge`](../../skills/git-merge/SKILL.md) | 以合并提交的方式合并，并起草信息 |
 | [`git-pull`](../../skills/git-pull/SKILL.md) | 从 origin 快进分支 |
 | [`git-push`](../../skills/git-push/SKILL.md) | 推送分支，并检查受保护分支和强制推送 |
 | [`git-tag`](../../skills/git-tag/SKILL.md) | 创建带注释的发布标签，按要求推送 |
+| [`github-pr`](../../skills/github-pr/SKILL.md) | 在 GitHub 上创建 pull request，或更新其标题和描述 |
 
 ### hf-skills
 
@@ -134,7 +135,7 @@ npx skills add luhanghong/skills -y --skill "git-*"  # one group
 | --- | --- |
 | 各版本的变化 | [`CHANGELOG.md`](../../CHANGELOG.md) |
 | 目录结构、命令与技能编写规则 | [`AGENTS.md`](../../AGENTS.md) |
-| 提交格式与工作流 | [`.gitmessage`](../../.gitmessage) |
+| 分支、提交与 pull request | [`CONTRIBUTING.md`](CONTRIBUTING.zh-CN.md) |
 
 ## 🤝 参与贡献
 

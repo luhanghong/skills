@@ -9,18 +9,18 @@
   "plugins": [
     {
       "name": "git-skills",
-      "description": "Git workflow: branches, commits, merges, pushes, and release tags under the workflow a repository records in .gitmessage.",
+      "description": "Git workflow: branches, commits, merges, pushes, release tags, and GitHub pull requests, by the conventions the repository records.",
       "source": "./skills",
       "strict": false,
       "skills": [
-        "./git-branch-create",
-        "./git-branch-delete",
+        "./git-branch",
         "./git-commit",
         "./git-fetch",
         "./git-merge",
         "./git-pull",
         "./git-push",
-        "./git-tag"
+        "./git-tag",
+        "./github-pr"
       ]
     },
     {

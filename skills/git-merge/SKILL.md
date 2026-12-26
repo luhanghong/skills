@@ -1,10 +1,9 @@
 ---
 name: git-merge
 description: >-
-  Merges a source branch into a target, always with a merge commit whose
-  message follows the repo's .gitmessage, and concludes a merge left in
-  progress. Use for "merge X into Y", "merge X", "finish the merge", or the
-  divergence merge that git-pull or git-push suggests. Local only; to publish
+  Merges a source branch into a target, always with a merge commit, and
+  concludes a merge left in progress. Use for "merge X into Y", "merge X",
+  "finish the merge", or the divergence merge that git-pull or git-push suggests. Local only; to publish
   the result use git-push.
 compatibility: Requires git 2.22 or later and a POSIX shell (Git Bash on Windows).
 ---
@@ -13,7 +12,7 @@ compatibility: Requires git 2.22 or later and a POSIX shell (Git Bash on Windows
 
 "merge X" targets the current branch. A local merge is easy to undo, so run it without asking, except here:
 
-* **Protected target.** A merge commit there is a direct commit. "merge X into main" names the target and is consent enough; when the target was only the current branch, ask once. The protected set follows the `Workflow:` line in `.gitmessage`: `main`, `develop`, `support/*` under `git-flow` or with no usable value; `main`, `support/*` under `github-flow`; none under `trunk-solo`. Compare names ignoring case. The alternative is a pull request.
+* **Protected target.** A merge commit there is a direct commit. "merge X into main" names the target and is consent enough; when the target was only the current branch, ask once. A branch is protected when the repository's agent instructions, contributing guide, or GitHub rules send its changes through a pull request, which is then the alternative to offer; with nothing recorded, treat the default branch and `develop` as protected. Compare names ignoring case.
 * **Source or target is missing or ambiguous.** Ask. A detached HEAD is not a target.
 
 If the user cannot answer, stop.
@@ -38,14 +37,10 @@ sh "<this skill's directory>/scripts/files-in-the-way.sh" refs/heads/<target> <s
 
 ```
 git merge --no-ff --no-commit <source-ref>
-git commit -F - <<'MSG'
-merge(<scope>): integrate <source> into <target>
-
-- <one bullet per major theme, on a single line>
-MSG
+git commit --no-edit
 ```
 
-`.gitmessage` is normative for the message. Keep the header within 72 characters by shortening the source name first. Summarize themes, not every commit. Never credit an AI tool or vendor, and name nothing that exists only on this machine.
+The second step keeps git's own title, `Merge branch '<source>'`, which tools recognize, and runs the `pre-commit` hook, which `git merge` alone skips. Name a local source by its short name, since a full ref ends up in the title; when a tag shares that name, use the full ref and write the title yourself. When the branch carries several themes, or the repository records a format for merge commits, pass the message on stdin instead (`git commit -F -`), summarizing themes rather than every commit. Never credit an AI tool or vendor unless the user asks, and name nothing that exists only on this machine.
 
 **Conflicts**: list the files and stop. Resolve them only when the user asks, showing how each was settled. `git merge --abort` is theirs to choose too, since it discards resolutions.
 
@@ -55,4 +50,4 @@ MSG
 
 ## Report
 
-The merge commit, what it brought in, the message, and the undo while unpushed, `git reset --keep <old-tip>`. Where it fits, suggest `git-branch-delete` for a merged short-lived source, or `git-tag` after a `release/*` or `hotfix/*` lands on `main`.
+The merge commit, what it brought in, the message, and the undo while unpushed, `git reset --keep <old-tip>`. Where it fits, suggest `git-branch` to delete a merged short-lived source, or `git-tag` after a `release/*` or `hotfix/*` lands on `main`.

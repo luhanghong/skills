@@ -37,9 +37,10 @@ tools that read it.
 - 🛡️ **Asks when it matters**: a clear request runs without extra prompts;
   irreversible or unexpected steps, such as a push to a protected branch or an
   upload to a public repository, wait for your answer.
-- 🧭 **Follows your repository**: the git skills read the workflow, branch
-  names, and message format from the project's `.gitmessage`, and fall back to
-  safe defaults without one.
+- 🧭 **Follows your repository**: the git skills keep to the branching model and
+  formats the project records in `AGENTS.md` or its contributing guide, and
+  otherwise use [Conventional Commits](https://www.conventionalcommits.org) and
+  [Conventional Branch](https://conventionalbranch.org).
 - 🔌 **Any agent tool**: plain Markdown and POSIX shell, with no tool-specific
   commands.
 - 📦 **Independent groups**: skills come in groups by topic; install only the
@@ -65,7 +66,7 @@ Install the skills per the README at https://github.com/luhanghong/skills
 ```sh
 npx skills add luhanghong/skills                     # choose skills and tools
 npx skills add luhanghong/skills -y --skill "*"      # all skills
-npx skills add luhanghong/skills -y --skill "git-*"  # one group
+npx skills add luhanghong/skills -y --skill "hf-*"   # one group
 ```
 
 With `-y`, skills go into the current project; add `-g` to have them in all your
@@ -94,7 +95,8 @@ Ask in your own words; the agent picks the skill from its description.
 | You say | Skill |
 | --- | --- |
 | "commit this" | `git-commit` |
-| "start a branch for the login fix" | `git-branch-create` |
+| "start a branch for the login fix" | `git-branch` |
+| "open a PR for this" | `github-pr` |
 | "upload these weights to HF" | `hf-upload` |
 | "set up this repo" | `repo-init` |
 | "write a README" | `repo-docs` |
@@ -109,14 +111,14 @@ Most tools also run a skill by name, for example `/git-commit` in Claude Code
 
 | Skill | Purpose |
 | --- | --- |
-| [`git-branch-create`](skills/git-branch-create/SKILL.md) | Create a well-named branch from the right base |
-| [`git-branch-delete`](skills/git-branch-delete/SKILL.md) | Delete merged branches, locally and on origin, after checking that nothing is lost |
+| [`git-branch`](skills/git-branch/SKILL.md) | Create a well-named branch from the right base, or delete branches after checking that nothing is lost |
 | [`git-commit`](skills/git-commit/SKILL.md) | Scan for secrets, draft the message, and commit, splitting mixed changes |
 | [`git-fetch`](skills/git-fetch/SKILL.md) | Refresh origin and report what is ahead and behind |
 | [`git-merge`](skills/git-merge/SKILL.md) | Merge with a merge commit and a drafted message |
 | [`git-pull`](skills/git-pull/SKILL.md) | Fast-forward a branch from origin |
 | [`git-push`](skills/git-push/SKILL.md) | Push a branch, with checks for protected branches and force pushes |
 | [`git-tag`](skills/git-tag/SKILL.md) | Create an annotated release tag, and push it on request |
+| [`github-pr`](skills/github-pr/SKILL.md) | Open a GitHub pull request, or update its title and description |
 
 ### hf-skills
 
@@ -151,7 +153,7 @@ These come before the work: they settle what to ask for and change no files.
 | --- | --- |
 | What changed in each version | [`CHANGELOG.md`](CHANGELOG.md) |
 | Layout, commands, and skill authoring rules | [`AGENTS.md`](AGENTS.md) |
-| Commit format and workflow | [`.gitmessage`](.gitmessage) |
+| Branches, commits, and pull requests | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 
 ## 🤝 Contributing
 

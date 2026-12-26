@@ -97,22 +97,15 @@ for s in $(printf '%s\n' "$lists" | awk '{ print $2 }'); do
   [ -f "$root/skills/$s/SKILL.md" ] || fail "marketplace.json lists $s, which does not exist"
 done
 
-tmp1=$(mktemp) tmp2=$(mktemp)
-trap 'rm -f "$tmp1" "$tmp2"' EXIT HUP INT TERM
-
 # git-commit and hf-upload install apart, so each carries the scanner.
 cmp -s "$root/skills/git-commit/scripts/scan-secrets.sh" "$root/skills/hf-upload/scripts/scan-secrets.sh" ||
   fail "scan-secrets.sh differs between git-commit and hf-upload"
 
 # This repository's own git files are instances of the baseline repo-init
-# ships (skills/repo-init/assets), which is canonical. .gitmessage differs
-# only in its filled Project, Workflow, and Adopted lines; .gitignore may
-# only append a project section.
+# ships (skills/repo-init/assets), which is canonical. .gitignore may only
+# append a project section.
 base="$root/skills/repo-init/assets"
-norm() { sed -E 's/^(#  Project:).*/\1/; s/^(#[[:space:]]*(Workflow|Adopted):).*/\1/' "$1"; }
 cmp -s "$root/.gitattributes" "$base/gitattributes" || fail ".gitattributes differs from skills/repo-init/assets/gitattributes"
-norm "$base/gitmessage" > "$tmp1"; norm "$root/.gitmessage" > "$tmp2"
-cmp -s "$tmp1" "$tmp2" || fail ".gitmessage differs from skills/repo-init/assets/gitmessage beyond its filled lines"
 head -n "$(wc -l < "$base/gitignore")" "$root/.gitignore" | cmp -s - "$base/gitignore" || fail ".gitignore does not start with skills/repo-init/assets/gitignore"
 
 [ "$status" -eq 0 ] && echo "all checks passed"

@@ -27,7 +27,6 @@ never in a public issue.
 ```sh
 git clone https://github.com/<you>/skills.git   # your fork
 cd skills
-git config commit.template .gitmessage
 sh scripts/check.sh
 ```
 
@@ -37,11 +36,12 @@ the agent a request the skill should handle.
 
 ## Workflow
 
-1. Fork the repository and create a short-lived branch off `main`, named
-   `<type>/<short-desc>` (for example `bugfix/merge-message`; the types are in
-   `.gitmessage`, Branch Types).
-2. Commit one logical change at a time. Use the `.gitmessage` format,
-   `<type>(<scope>): <subject>`, with the skill as the scope.
+1. Fork the repository and create a short-lived branch off `main`, named per
+   [Conventional Branch](https://conventionalbranch.org/), for example
+   `bugfix/merge-message`.
+2. Commit one logical change at a time, with a
+   [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
+   message, `<type>(<scope>): <subject>`, and the skill as the scope.
 3. Open a pull request against `main`. Give it a title in the same format: it
    becomes the title of the merge commit. Your commits stay in the history as
    they are, so fold fixups into the commits they fix before review.

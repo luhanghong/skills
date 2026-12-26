@@ -37,17 +37,20 @@ assets/brand/                     logo files, their generator, and the guide
 ```
 
 - `skills/` is flat, so sibling paths work however the skills are installed.
-  Plugins group them only in `marketplace.json`, by name prefix: `git-*` in
-  `git-skills`, `hf-*` in `hf-skills`, `repo-*` in `repo-skills`, `task-*` in
-  `task-skills`. Their source is `./skills`, so installing one copies no other
-  repository files.
+  Plugins group them only in `marketplace.json`, by name prefix: `git-*` and
+  `github-*` in `git-skills`, `hf-*` in `hf-skills`, `repo-*` in `repo-skills`,
+  `task-*` in `task-skills`. Their source is `./skills`, so installing one
+  copies no other repository files.
 
 ## Conventions
 
-- Commits and branches follow `.gitmessage`: `github-flow`, branch names per
-  Variant C. Every change reaches `main` through a pull request, which lands
+- GitHub flow: every change reaches `main` through a pull request, which lands
   as a merge commit titled like the pull request. All its commits stay in the
   history of `main`, so tidy the branch before review.
+- Commit messages and pull request titles follow
+  [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), with
+  the skill as the scope. Branch names follow
+  [Conventional Branch](https://conventionalbranch.org/).
 - Repository files are English and ASCII only; `scripts/check.sh` enforces
   this for skills. The exceptions are `README.md`, `CONTRIBUTING.md`, and
   their translations in `docs/i18n/<NAME>.<locale>.md`. Each translation

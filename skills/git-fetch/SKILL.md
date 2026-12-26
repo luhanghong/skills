@@ -1,6 +1,6 @@
 ---
 name: git-fetch
-description: Refreshes origin's branches and tags, then reports how the current branch stands against its integration trunk and its upstream. Use for "what is new on origin", "am I behind main", or an ahead/behind check before deciding what to run next. To integrate commits use git-pull or git-merge instead.
+description: Refreshes origin's branches and tags, then reports how the current branch stands against the branch it integrates into and its upstream. Use for "what is new on origin", "am I behind main", or an ahead/behind check before deciding what to run next. To integrate commits use git-pull or git-merge instead.
 compatibility: Requires git 2.22 or later.
 ---
 
@@ -19,16 +19,8 @@ Two commands, because a local tag that differs from origin's makes a combined fe
 
 ## Compare
 
-Against the upstream, and against the trunk the branch integrates into, per the `Workflow:` line in `.gitmessage`:
-
-| Branch | `git-flow`, or no usable value | `github-flow`, `trunk-solo` |
-|---|---|---|
-| `feature/*`, `bugfix/*` | `develop` | `main` |
-| `release/*`, `hotfix/*` | `main` | `main` |
-| anything else that is not a trunk | none | `main` |
-
-When that trunk is not on origin, say so instead of substituting another: the numbers would answer a different question.
+Against the upstream, and against the branch this one integrates into, per the branching model the repository records. With no record, that is origin's default branch, or `develop` for features and fixes where origin has one. When the recorded branch is not on origin, say so instead of substituting another: the numbers would answer a different question.
 
 ## Report
 
-Keep it short enough to scan: the current branch and whether the tree is dirty; ahead and behind for the upstream (or that it is unset, or was deleted on origin) and for the trunk; new remote branches; incoming trunk commits, with a count in place of a long tail; new tags and any tag conflict.
+Keep it short enough to scan: the current branch and whether the tree is dirty; ahead and behind for the upstream (or that it is unset, or was deleted on origin) and for the integration branch; new remote branches; its incoming commits, with a count in place of a long tail; new tags and any tag conflict.

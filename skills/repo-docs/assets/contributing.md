@@ -31,12 +31,12 @@ never in a public issue.
 ## Workflow
 
 1. Fork the repository and clone your fork.
-2. <Wire up the commit template: `git config commit.template .gitmessage`.>
-3. Create a short-lived branch off `<base branch>`, named per <the Branch
-   Naming section of `.gitmessage` | the project's convention>.
-4. Commit one logical change per commit, in <the `.gitmessage` format,
-   `<type>(<scope>): <subject>`>.
-5. Push to your fork and open a pull request against `<base branch>`. Describe
+2. Create a short-lived branch off `<base branch>`, named per <the project's
+   convention, such as [Conventional Branch](https://conventionalbranch.org/)>.
+3. Commit one logical change per commit, with a message in <the project's
+   format, such as
+   [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)>.
+4. Push to your fork and open a pull request against `<base branch>`. Describe
    what changed and why, and link the issue it resolves.
 
 ## Change Rules

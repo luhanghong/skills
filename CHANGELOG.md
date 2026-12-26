@@ -6,6 +6,8 @@ Notable changes to this project. The format follows
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-26
+
 ### Added
 
 - `github-pr` opens a GitHub pull request, or updates the title and
@@ -24,7 +26,8 @@ Notable changes to this project. The format follows
 - The default commit types are the eleven of commitlint's conventional preset.
   `merge`, `deps`, `config`, `env`, `ui`, and `security` are gone, and
   `git-merge` keeps git's own `Merge branch` title.
-- Commit bodies are free-form and wrapped at 72 columns.
+- Commit bodies are free-form and wrapped at 72 columns. A breaking change is
+  marked with `!` and a `BREAKING CHANGE` footer without being asked.
 - `repo-init` ships a short `.gitignore` and adds the rules for the languages in
   use from GitHub's templates, so that it no longer hides files such as
   `tests/expected.out`.
@@ -119,7 +122,8 @@ Notable changes to this project. The format follows
 - `repo-skills` plugin: `repo-init`, `repo-docs`, `repo-brand`, and
   `repo-env-py`.
 
-[Unreleased]: https://github.com/luhanghong/skills/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/luhanghong/skills/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/luhanghong/skills/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/luhanghong/skills/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/luhanghong/skills/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/luhanghong/skills/compare/v0.2.0...v0.2.1

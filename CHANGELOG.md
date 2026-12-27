@@ -6,6 +6,8 @@ Notable changes to this project. The format follows
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-27
+
 ### Added
 
 - `github-release` releases a version on GitHub, from the version number and
@@ -136,7 +138,8 @@ Notable changes to this project. The format follows
 - `repo-skills` plugin: `repo-init`, `repo-docs`, `repo-brand`, and
   `repo-env-py`.
 
-[Unreleased]: https://github.com/luhanghong/skills/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/luhanghong/skills/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/luhanghong/skills/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/luhanghong/skills/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/luhanghong/skills/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/luhanghong/skills/compare/v0.2.1...v0.2.2

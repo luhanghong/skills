@@ -6,6 +6,19 @@ Notable changes to this project. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `github-ruleset` protects branches and release tags with GitHub rulesets that
+  fit the repository and the OpenSSF and SLSA standards, records them in
+  `.github/rulesets/`, and applies them after one confirmation.
+
+### Changed
+
+- `repo-init` no longer offers a ruleset file for `main`; it suggests
+  `github-ruleset` instead. A repository with one maintainer now gets a pull
+  request rule with 0 approvals and no bypass, so that failing checks also block
+  its administrator.
+
 ## [0.5.0] - 2026-12-27
 
 ### Added

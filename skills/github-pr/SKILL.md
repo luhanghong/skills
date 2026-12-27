@@ -62,7 +62,7 @@ To update, read the current description first and keep what others added, such a
 
 A request to merge is consent to merge. Ask first only when something speaks against it, such as a check that failed or is still running, or changes a reviewer requested.
 
-* **Missing approval**: GitHub does not let authors approve their own pull request, so read the agent instructions and the contributing guide before calling it blocked. If they let maintainers merge their own and nothing else is in the way, merge with `--admin` and say so in the report. If they say nothing, ask once and offer to record the answer.
+* **Missing approval**: GitHub does not let authors approve their own pull request, so read the agent instructions and the contributing guide before calling it blocked. If they let maintainers merge their own and nothing else is in the way, merge with `--admin` and say so in the report. If they say nothing, ask once and offer to record the answer. `--admin` skips failing checks too, so when nobody else could approve, suggest `github-ruleset` to require 0 approvals instead.
 * **Method**: the one the repository records, else the one its recent pull requests used, else a merge commit.
 
 Leave the branch in place and suggest `git-branch` to delete it.

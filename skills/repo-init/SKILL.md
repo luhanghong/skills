@@ -50,11 +50,11 @@ Without that `MSYS` value, Git Bash silently copies the directory. Where links a
 Ask in one round, leaving out what the conversation settled or what does not apply:
 
 * **Branching model**: trunk-based (commit directly to `main`; one maintainer), GitHub flow (every change through a pull request), or git-flow (`develop` plus releases; several supported versions). Record the answer as the sentence in `AGENTS.md`, Conventions, with anything that departs from the named conventions. Do not pick for the user, and without an answer leave the line out: agents then ask before they commit to `main`.
-* **Scaffolding**: `docs/`, `config/`, `scripts/`; a git-ignored area for cloned reference repositories (`references-readme.md` and `references-gitignore` from `assets/`, as `references/README.md` and `references/.gitignore`); protection for `main` on GitHub (read `references/main-protection.md`); the `origin` remote.
+* **Scaffolding**: `docs/`, `config/`, `scripts/`; a git-ignored area for cloned reference repositories (`references-readme.md` and `references-gitignore` from `assets/`, as `references/README.md` and `references/.gitignore`); the `origin` remote.
 * **Hand-offs**: brand assets (invoke `repo-brand`), documents (invoke `repo-docs`), a Python environment (invoke `repo-env-py`). Run them in that order, so the README can use the brand files, and pass on what is already decided.
 
 Create nothing that was not chosen, and do not commit, push, or change settings on GitHub.
 
 ## Report
 
-What was found, written, and recorded, each with its undo. Then suggest `git-commit` for the first commit and, under git-flow, `git branch develop` after it.
+What was found, written, and recorded, each with its undo. Then suggest `git-commit` for the first commit and, under git-flow, `git branch develop` after it. When origin is or will be on GitHub, also suggest `github-ruleset`, since nothing protects `main` until a ruleset exists.

@@ -98,6 +98,7 @@ Ask in your own words; the agent picks the skill from its description.
 | "start a branch for the login fix" | `git-branch` |
 | "open a PR for this" | `github-pr` |
 | "cut a new release" | `github-release` |
+| "protect main and the release tags" | `github-ruleset` |
 | "upload these weights to HF" | `hf-upload` |
 | "set up this repo" | `repo-init` |
 | "write a README" | `repo-docs` |
@@ -121,6 +122,7 @@ Most tools also run a skill by name, for example `/git-commit` in Claude Code
 | [`git-tag`](skills/git-tag/SKILL.md) | Create an annotated release tag, and push it on request |
 | [`github-pr`](skills/github-pr/SKILL.md) | Open a GitHub pull request, update its title and description, or merge it |
 | [`github-release`](skills/github-release/SKILL.md) | Release a version: number, changelog, tag, and GitHub release, after one confirmation |
+| [`github-ruleset`](skills/github-ruleset/SKILL.md) | Protect branches and release tags with GitHub rulesets, and keep the recorded files and GitHub in step |
 
 ### hf-skills
 

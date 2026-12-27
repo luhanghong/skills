@@ -6,6 +6,15 @@ Notable changes to this project. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- `github-ruleset` checks each rule against the repository before it asks: that
+  every required check reports on every pull request, that every approval can be
+  given, and that no pattern catches a tag that has to move. After applying, it
+  compares what is live, tags included, with what was approved.
+- `github-ruleset` protects only full version tags such as `v1.2.3` by default,
+  so that moving tags such as `v2` stay free.
+
 ## [0.6.0] - 2026-12-27
 
 ### Added

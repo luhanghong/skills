@@ -11,7 +11,7 @@ Every statement in these files is a public claim, so it comes from the repositor
 
 ## Scope
 
-The files the user named, or for a general request every front-page file that is missing. Look in the root, `.github/`, and `docs/`, since GitHub reads all three; keep a file where it is instead of adding a second copy. Out of scope: a documentation site, a changelog, issue templates, a privacy policy, and legal advice.
+The files the user named, or for a general request every front-page file that is missing. Look in the root, `.github/`, and `docs/`, since GitHub reads all three; keep a file where it is instead of adding a second copy. Out of scope: a documentation site, a changelog, issue templates (suggest `github-issue`), a privacy policy, and legal advice.
 
 Read what the task needs:
 

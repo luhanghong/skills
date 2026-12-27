@@ -6,6 +6,17 @@ Notable changes to this project. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `github-issue` files, triages, splits, closes, and reopens GitHub issues by
+  the repository's own forms and conventions, and builds its issue templates.
+  It asks before every write; for a repository the user cannot push to, it
+  gives a prefilled link to the form instead.
+
+### Changed
+
+- `repo-docs` suggests `github-issue` for issue templates.
+
 ## [0.6.1] - 2026-12-27
 
 ### Changed

@@ -1,6 +1,6 @@
 name: Proposal
 description: Suggest a new skill or a change to how a skill behaves.
-labels: [enhancement]
+type: Feature
 body:
   - type: textarea
     id: problem

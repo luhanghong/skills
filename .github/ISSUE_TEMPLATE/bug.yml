@@ -1,6 +1,6 @@
 name: Bug report
-description: A skill did something wrong, or did not run when it should have.
-labels: [bug]
+description: A skill did something wrong or did not run when it should have, or installing it failed.
+type: Bug
 body:
   - type: input
     id: skill
@@ -21,7 +21,7 @@ body:
     id: request
     attributes:
       label: What you asked
-      description: The prompt you gave the agent, and the state of the repository when it matters.
+      description: The prompt you gave the agent, or the install command you ran, and the state of the repository when it matters.
     validations:
       required: true
   - type: textarea

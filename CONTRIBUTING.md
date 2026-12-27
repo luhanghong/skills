@@ -15,6 +15,7 @@ never in a public issue.
   what you asked, what happened, and what you expected.
 - **Suggest a change**: open an issue first for a new skill or a change in
   what a skill does, so the approach is agreed before you write it.
+- **Ask a question**: open an issue with the question form.
 - **Send a pull request**: fixes to skills, scripts, docs, and translations
   are welcome directly.
 

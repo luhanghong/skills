@@ -96,6 +96,7 @@ Ask in your own words; the agent picks the skill from its description.
 | --- | --- |
 | "commit this" | `git-commit` |
 | "start a branch for the login fix" | `git-branch` |
+| "open an issue for this bug" | `github-issue` |
 | "open a PR for this" | `github-pr` |
 | "cut a new release" | `github-release` |
 | "protect main and the release tags" | `github-ruleset` |
@@ -120,6 +121,7 @@ Most tools also run a skill by name, for example `/git-commit` in Claude Code
 | [`git-pull`](skills/git-pull/SKILL.md) | Fast-forward a branch from origin |
 | [`git-push`](skills/git-push/SKILL.md) | Push a branch, with checks for protected branches and force pushes |
 | [`git-tag`](skills/git-tag/SKILL.md) | Create an annotated release tag, and push it on request |
+| [`github-issue`](skills/github-issue/SKILL.md) | File, triage, split, and close GitHub issues by the repository's own forms, and build its issue templates |
 | [`github-pr`](skills/github-pr/SKILL.md) | Open a GitHub pull request, update its title and description, or merge it |
 | [`github-release`](skills/github-release/SKILL.md) | Release a version: number, changelog, tag, and GitHub release, after one confirmation |
 | [`github-ruleset`](skills/github-ruleset/SKILL.md) | Protect branches and release tags with GitHub rulesets, and keep the recorded files and GitHub in step |

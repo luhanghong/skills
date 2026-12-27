@@ -79,6 +79,7 @@ npx skills add luhanghong/skills -y --skill "hf-*"   # one group
 | --- | --- |
 | “提交这些改动” | `git-commit` |
 | “为登录修复开一个分支” | `git-branch` |
+| “为这个 bug 提一个 issue” | `github-issue` |
 | “为这些改动开一个 PR” | `github-pr` |
 | “发个新版本” | `github-release` |
 | “保护 main 和发布标签” | `github-ruleset` |
@@ -102,6 +103,7 @@ npx skills add luhanghong/skills -y --skill "hf-*"   # one group
 | [`git-pull`](../../skills/git-pull/SKILL.md) | 从 origin 快进分支 |
 | [`git-push`](../../skills/git-push/SKILL.md) | 推送分支，并检查受保护分支和强制推送 |
 | [`git-tag`](../../skills/git-tag/SKILL.md) | 创建带注释的发布标签，按要求推送 |
+| [`github-issue`](../../skills/github-issue/SKILL.md) | 按仓库自己的表单创建、分诊、拆分和关闭 GitHub issue，并构建 issue 模板 |
 | [`github-pr`](../../skills/github-pr/SKILL.md) | 在 GitHub 上创建 pull request，更新其标题和描述，或将其合并 |
 | [`github-release`](../../skills/github-release/SKILL.md) | 发布一个版本：确定版本号、整理 changelog、打标签并发布 GitHub release，只确认一次 |
 | [`github-ruleset`](../../skills/github-ruleset/SKILL.md) | 用 GitHub ruleset 保护分支和发布标签，并让仓库中的记录与 GitHub 保持一致 |

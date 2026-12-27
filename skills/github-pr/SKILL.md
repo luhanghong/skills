@@ -2,14 +2,15 @@
 name: github-pr
 description: >-
   Opens a pull request on GitHub for a branch, with a title and description
-  written from the whole change, or updates the title and description of an
-  open one. Use for "open a PR", "create a pull request", "submit this for
-  review", "PR this", "update the PR description", or "rewrite the PR body".
-  To only push a branch use git-push; to merge branches locally use git-merge.
+  written from the whole change, updates the title and description of an open
+  one, or merges it. Use for "open a PR", "create a pull request", "submit this
+  for review", "update the PR description", "merge PR 12", or "land this PR".
+  To only push a branch use git-push; to merge branches locally use git-merge;
+  to publish a version use github-release.
 compatibility: Requires git 2.22 or later, the GitHub CLI (gh) logged in, and network access.
 ---
 
-# Open or update a pull request
+# Open, update, or merge a pull request
 
 A request for a pull request is consent to push its branch and create it, so do both without asking. It is not consent to merge, request reviewers, add labels, or push the base.
 
@@ -57,6 +58,15 @@ From a fork, the head is `<user>:<branch>`. Open a draft only when the user asks
 
 To update, read the current description first and keep what others added, such as ticked boxes and images, because `gh pr edit <n> --body-file -` replaces all of it.
 
+## Merge
+
+A request to merge is consent to merge. Ask first only when something speaks against it, such as a check that failed or is still running, or changes a reviewer requested.
+
+* **Missing approval**: GitHub does not let authors approve their own pull request, so read the agent instructions and the contributing guide before calling it blocked. If they let maintainers merge their own and nothing else is in the way, merge with `--admin` and say so in the report. If they say nothing, ask once and offer to record the answer.
+* **Method**: the one the repository records, else the one its recent pull requests used, else a merge commit.
+
+Leave the branch in place and suggest `git-branch` to delete it.
+
 ## Report
 
-The URL, title, base, and commits included; anything left out; and the undo, `gh pr close <n>`, or the old description after an update.
+The URL, title, base, and commits included; anything left out; and the undo, `gh pr close <n>`, or the old description after an update. After a merge: the commit, the method, any rule bypassed, and that only a revert undoes it.

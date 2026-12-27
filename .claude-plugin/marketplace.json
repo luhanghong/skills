@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "git-skills",
-      "description": "Git workflow: branches, commits, merges, pushes, release tags, and GitHub pull requests, by the conventions the repository records.",
+      "description": "Git workflow: branches, commits, merges, pushes, release tags, and GitHub pull requests and releases, by the conventions the repository records.",
       "source": "./skills",
       "strict": false,
       "skills": [
@@ -20,7 +20,8 @@
         "./git-pull",
         "./git-push",
         "./git-tag",
-        "./github-pr"
+        "./github-pr",
+        "./github-release"
       ]
     },
     {

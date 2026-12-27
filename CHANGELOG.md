@@ -6,6 +6,22 @@ Notable changes to this project. The format follows
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-27
+
+### Added
+
+- `github-release` releases a version on GitHub, from the version number and
+  the changelog to the tag and the published release, after one question. The
+  commits, pull requests, and notes carry no AI attribution unless asked.
+- `github-pr` merges a pull request on request. It bypasses a missing approval
+  only when the repository lets maintainers merge their own pull requests, or
+  after asking.
+
+### Changed
+
+- `git-tag` does not ask again before it pushes a tag when the user has already
+  approved that version and its notes.
+
 ## [0.4.0] - 2026-12-26
 
 ### Added
@@ -122,7 +138,8 @@ Notable changes to this project. The format follows
 - `repo-skills` plugin: `repo-init`, `repo-docs`, `repo-brand`, and
   `repo-env-py`.
 
-[Unreleased]: https://github.com/luhanghong/skills/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/luhanghong/skills/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/luhanghong/skills/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/luhanghong/skills/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/luhanghong/skills/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/luhanghong/skills/compare/v0.2.1...v0.2.2

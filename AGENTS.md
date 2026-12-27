@@ -74,8 +74,8 @@ before 1.0.0 it raises the minor version.
    the tag.
 3. Publish a GitHub release from the tag with the section as its notes.
 
-The `release-tags` ruleset forbids moving or deleting a `v*` tag: fix a bad
-release with a new version.
+The `release-tags` ruleset forbids moving or deleting a `v*.*.*` tag: fix a
+bad release with a new version.
 
 ## Skill authoring
 

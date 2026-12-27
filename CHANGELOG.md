@@ -6,6 +6,11 @@ Notable changes to this project. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- `github-issue` no longer adds a contact link for vulnerabilities where GitHub
+  already shows its own.
+
 ## [0.7.0] - 2026-12-28
 
 ### Added

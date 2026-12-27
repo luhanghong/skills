@@ -15,6 +15,7 @@ The user's word or the repository's habit overrides each of these.
 * A label that does not exist is left off the issue without an error. Check every `type` and label against the live repository.
 * A form cannot set issue fields such as Priority.
 * `required` works only in public repositories, and people with write access can still open a blank issue.
+* With private vulnerability reporting on, GitHub adds its own entry for vulnerabilities to the chooser, so a contact link to it shows up twice.
 * Once a repository has its own `.github/ISSUE_TEMPLATE/`, none of the templates in the owner's `.github` repository apply to it.
 
 The format is a public preview, so check it against GitHub's [form schema](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-githubs-form-schema) and [issue form](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms) pages.

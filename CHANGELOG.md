@@ -6,6 +6,8 @@ Notable changes to this project. The format follows
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-28
+
 ### Added
 
 - `github-issue` files, triages, splits, closes, and reopens GitHub issues by
@@ -175,7 +177,8 @@ Notable changes to this project. The format follows
 - `repo-skills` plugin: `repo-init`, `repo-docs`, `repo-brand`, and
   `repo-env-py`.
 
-[Unreleased]: https://github.com/luhanghong/skills/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/luhanghong/skills/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/luhanghong/skills/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/luhanghong/skills/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/luhanghong/skills/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/luhanghong/skills/compare/v0.4.0...v0.5.0

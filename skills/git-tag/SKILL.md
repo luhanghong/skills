@@ -5,7 +5,7 @@ description: >-
   per the repo's release flow, and pushes it to origin on request, after one
   confirmation. Use for "tag this release", "tag v1.2.0", "push the tag", or
   finishing a release/* or hotfix/* integration. To publish branches use
-  git-push instead.
+  git-push; for a GitHub release with notes use github-release.
 compatibility: Requires git 2.22 or later.
 ---
 
@@ -24,7 +24,7 @@ Annotated only, with the message on stdin (`git tag -a <name> <sha> -F -`): a li
 
 ## Push
 
-Only when the user asked to publish, and always after one question that shows the tag, the commit, and the message. Run the check below first; when it fails, there is nothing to ask. For a tag that already existed, read these from the tag itself, and refuse a lightweight one.
+Only when the user asked to publish, and after one question that shows the tag, the commit, and the message, unless they already approved publishing this version with its notes. Run the check below first; when it fails, there is nothing to ask. For a tag that already existed, read these from the tag itself, and refuse a lightweight one.
 
 Pushing a tag uploads every commit it reaches, which would carry an unpushed merge past the protection of the default branch. So require an origin branch that contains the commit, after pruning, because the leftover ref of a deleted branch would pass the check:
 

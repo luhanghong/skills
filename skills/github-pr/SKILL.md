@@ -5,7 +5,8 @@ description: >-
   written from the whole change, updates the title and description of an open
   one, or merges it. Use for "open a PR", "create a pull request", "submit this
   for review", "update the PR description", "merge PR 12", or "land this PR".
-  To only push a branch use git-push; to merge branches locally use git-merge.
+  To only push a branch use git-push; to merge branches locally use git-merge;
+  to publish a version use github-release.
 compatibility: Requires git 2.22 or later, the GitHub CLI (gh) logged in, and network access.
 ---
 

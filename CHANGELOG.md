@@ -8,9 +8,17 @@ Notable changes to this project. The format follows
 
 ### Added
 
+- `github-release` releases a version on GitHub, from the version number and
+  the changelog to the tag and the published release, after one question. The
+  commits, pull requests, and notes carry no AI attribution unless asked.
 - `github-pr` merges a pull request on request. It bypasses a missing approval
   only when the repository lets maintainers merge their own pull requests, or
   after asking.
+
+### Changed
+
+- `git-tag` does not ask again before it pushes a tag when the user has already
+  approved that version and its notes.
 
 ## [0.4.0] - 2026-12-26
 

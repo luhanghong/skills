@@ -22,10 +22,8 @@ repository:
   is_template: false
 
   # Pull requests land as a merge commit titled like the pull request, so
-  # their commits stay in the history of main.
-  allow_squash_merge: false
-  allow_merge_commit: true
-  allow_rebase_merge: false
+  # their commits stay in the history of main. rulesets/main.json records
+  # the allowed merge method.
   merge_commit_title: PR_TITLE
   merge_commit_message: BLANK
   delete_branch_on_merge: true

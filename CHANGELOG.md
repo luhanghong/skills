@@ -6,6 +6,12 @@ Notable changes to this project. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `github-pr` merges a pull request on request. It bypasses a missing approval
+  only when the repository lets maintainers merge their own pull requests, or
+  after asking.
+
 ## [0.4.0] - 2026-12-26
 
 ### Added

@@ -100,7 +100,7 @@ npx skills add luhanghong/skills -y --skill "hf-*"   # one group
 | [`git-pull`](../../skills/git-pull/SKILL.md) | 从 origin 快进分支 |
 | [`git-push`](../../skills/git-push/SKILL.md) | 推送分支，并检查受保护分支和强制推送 |
 | [`git-tag`](../../skills/git-tag/SKILL.md) | 创建带注释的发布标签，按要求推送 |
-| [`github-pr`](../../skills/github-pr/SKILL.md) | 在 GitHub 上创建 pull request，或更新其标题和描述 |
+| [`github-pr`](../../skills/github-pr/SKILL.md) | 在 GitHub 上创建 pull request，更新其标题和描述，或将其合并 |
 
 ### hf-skills
 

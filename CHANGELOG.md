@@ -6,6 +6,8 @@ Notable changes to this project. The format follows
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-27
+
 ### Changed
 
 - `github-ruleset` checks each rule against the repository before it asks: that
@@ -162,7 +164,8 @@ Notable changes to this project. The format follows
 - `repo-skills` plugin: `repo-init`, `repo-docs`, `repo-brand`, and
   `repo-env-py`.
 
-[Unreleased]: https://github.com/luhanghong/skills/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/luhanghong/skills/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/luhanghong/skills/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/luhanghong/skills/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/luhanghong/skills/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/luhanghong/skills/compare/v0.3.0...v0.4.0

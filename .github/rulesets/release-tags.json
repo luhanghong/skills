@@ -1,5 +1,5 @@
 {
-  "name": "protect-tags",
+  "name": "release-tags",
   "target": "tag",
   "enforcement": "active",
   "conditions": {
@@ -13,9 +13,6 @@
   "rules": [
     {
       "type": "deletion"
-    },
-    {
-      "type": "non_fast_forward"
     },
     {
       "type": "update"

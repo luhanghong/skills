@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  # The protect-main ruleset requires this job by its name, "check".
+  # The main ruleset requires this job by its name, "check".
   check:
     runs-on: ubuntu-latest
     steps:

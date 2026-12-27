@@ -81,6 +81,7 @@ npx skills add luhanghong/skills -y --skill "hf-*"   # one group
 | “为登录修复开一个分支” | `git-branch` |
 | “为这些改动开一个 PR” | `github-pr` |
 | “发个新版本” | `github-release` |
+| “保护 main 和发布标签” | `github-ruleset` |
 | “把这些权重上传到 HF” | `hf-upload` |
 | “初始化这个仓库” | `repo-init` |
 | “写一份 README” | `repo-docs` |
@@ -103,6 +104,7 @@ npx skills add luhanghong/skills -y --skill "hf-*"   # one group
 | [`git-tag`](../../skills/git-tag/SKILL.md) | 创建带注释的发布标签，按要求推送 |
 | [`github-pr`](../../skills/github-pr/SKILL.md) | 在 GitHub 上创建 pull request，更新其标题和描述，或将其合并 |
 | [`github-release`](../../skills/github-release/SKILL.md) | 发布一个版本：确定版本号、整理 changelog、打标签并发布 GitHub release，只确认一次 |
+| [`github-ruleset`](../../skills/github-ruleset/SKILL.md) | 用 GitHub ruleset 保护分支和发布标签，并让仓库中的记录与 GitHub 保持一致 |
 
 ### hf-skills
 

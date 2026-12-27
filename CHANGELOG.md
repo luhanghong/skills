@@ -6,6 +6,21 @@ Notable changes to this project. The format follows
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-27
+
+### Added
+
+- `github-ruleset` protects branches and release tags with GitHub rulesets that
+  fit the repository and the OpenSSF and SLSA standards, records them in
+  `.github/rulesets/`, and applies them after one confirmation.
+
+### Changed
+
+- `repo-init` no longer offers a ruleset file for `main`; it suggests
+  `github-ruleset` instead. A repository with one maintainer now gets a pull
+  request rule with 0 approvals and no bypass, so that failing checks also block
+  its administrator.
+
 ## [0.5.0] - 2026-12-27
 
 ### Added
@@ -138,7 +153,8 @@ Notable changes to this project. The format follows
 - `repo-skills` plugin: `repo-init`, `repo-docs`, `repo-brand`, and
   `repo-env-py`.
 
-[Unreleased]: https://github.com/luhanghong/skills/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/luhanghong/skills/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/luhanghong/skills/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/luhanghong/skills/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/luhanghong/skills/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/luhanghong/skills/compare/v0.2.2...v0.3.0

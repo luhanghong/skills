@@ -56,8 +56,8 @@ assets/brand/                     logo files, their generator, and the guide
   their translations in `docs/i18n/<NAME>.<locale>.md`. Each translation
   changes in the same change set as its English file.
 - `.github/settings.yml` and `.github/rulesets/*.json` are records GitHub
-  does not read: change the file first, then apply it on GitHub by hand; copy
-  a change made on GitHub back into the file.
+  does not read: change the file first, then apply it on GitHub; copy a change
+  made on GitHub back into the file.
 - Never hardcode a user name, machine path, or tool path in a skill.
 - When a change makes a doc inaccurate, fix the doc in the same change set. A
   change users notice gets a line under Unreleased in `CHANGELOG.md`.
@@ -74,7 +74,7 @@ before 1.0.0 it raises the minor version.
    the tag.
 3. Publish a GitHub release from the tag with the section as its notes.
 
-The `protect-tags` ruleset forbids moving or deleting a `v*` tag: fix a bad
+The `release-tags` ruleset forbids moving or deleting a `v*` tag: fix a bad
 release with a new version.
 
 ## Skill authoring

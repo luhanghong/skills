@@ -124,7 +124,7 @@ Most tools also run a skill by name, for example `/git-commit` in Claude Code
 | [`github-issue`](skills/github-issue/SKILL.md) | File, triage, split, and close GitHub issues by the repository's own forms, and build its issue templates |
 | [`github-pr`](skills/github-pr/SKILL.md) | Open a GitHub pull request, update its title and description, or merge it |
 | [`github-release`](skills/github-release/SKILL.md) | Release a version: number, changelog, tag, and GitHub release, after one confirmation |
-| [`github-ruleset`](skills/github-ruleset/SKILL.md) | Protect branches and release tags with GitHub rulesets, and keep the recorded files and GitHub in step |
+| [`github-ruleset`](skills/github-ruleset/SKILL.md) | Protect branches and release tags with GitHub rulesets, and review the protection already in place |
 
 ### hf-skills
 

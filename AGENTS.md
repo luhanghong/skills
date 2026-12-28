@@ -33,7 +33,7 @@ skills/<name>/SKILL.md            the skills, one directory each
 .claude-plugin/marketplace.json   the plugins and their skills
 scripts/                          maintenance scripts
 assets/brand/                     logo files, their generator, and the guide
-.github/                          CI, templates, recorded settings
+.github/                          CI and templates
 ```
 
 - `skills/` is flat, so sibling paths work however the skills are installed.
@@ -55,9 +55,6 @@ assets/brand/                     logo files, their generator, and the guide
   this for skills. The exceptions are `README.md`, `CONTRIBUTING.md`, and
   their translations in `docs/i18n/<NAME>.<locale>.md`. Each translation
   changes in the same change set as its English file.
-- `.github/settings.yml` and `.github/rulesets/*.json` are records GitHub
-  does not read: change the file first, then apply it on GitHub; copy a change
-  made on GitHub back into the file.
 - Never hardcode a user name, machine path, or tool path in a skill.
 - When a change makes a doc inaccurate, fix the doc in the same change set. A
   change users notice gets a line under Unreleased in `CHANGELOG.md`.

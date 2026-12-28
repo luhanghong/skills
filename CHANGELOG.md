@@ -6,6 +6,17 @@ Notable changes to this project. The format follows
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-28
+
+### Changed
+
+- `github-ruleset` works on the live rulesets alone. It no longer writes
+  `.github/rulesets/`, which GitHub does not read, and takes its undo from the
+  ruleset history GitHub keeps.
+- `repo-docs` sets the About panel on GitHub after one confirmation, and no
+  longer writes `.github/settings.yml`.
+- `repo-init` no longer mentions either file in the `AGENTS.md` it writes.
+
 ### Fixed
 
 - `github-issue` no longer adds a contact link for vulnerabilities where GitHub
@@ -182,7 +193,8 @@ Notable changes to this project. The format follows
 - `repo-skills` plugin: `repo-init`, `repo-docs`, `repo-brand`, and
   `repo-env-py`.
 
-[Unreleased]: https://github.com/luhanghong/skills/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/luhanghong/skills/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/luhanghong/skills/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/luhanghong/skills/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/luhanghong/skills/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/luhanghong/skills/compare/v0.5.0...v0.6.0

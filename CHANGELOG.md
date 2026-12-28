@@ -6,6 +6,15 @@ Notable changes to this project. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- `github-ruleset` works on the live rulesets alone. It no longer writes
+  `.github/rulesets/`, which GitHub does not read, and takes its undo from the
+  ruleset history GitHub keeps.
+- `repo-docs` sets the About panel on GitHub after one confirmation, and no
+  longer writes `.github/settings.yml`.
+- `repo-init` no longer mentions either file in the `AGENTS.md` it writes.
+
 ### Fixed
 
 - `github-issue` no longer adds a contact link for vulnerabilities where GitHub

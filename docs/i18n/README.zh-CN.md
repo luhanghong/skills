@@ -106,7 +106,7 @@ npx skills add luhanghong/skills -y --skill "hf-*"   # one group
 | [`github-issue`](../../skills/github-issue/SKILL.md) | 按仓库自己的表单创建、分诊、拆分和关闭 GitHub issue，并构建 issue 模板 |
 | [`github-pr`](../../skills/github-pr/SKILL.md) | 在 GitHub 上创建 pull request，更新其标题和描述，或将其合并 |
 | [`github-release`](../../skills/github-release/SKILL.md) | 发布一个版本：确定版本号、整理 changelog、打标签并发布 GitHub release，只确认一次 |
-| [`github-ruleset`](../../skills/github-ruleset/SKILL.md) | 用 GitHub ruleset 保护分支和发布标签，并让仓库中的记录与 GitHub 保持一致 |
+| [`github-ruleset`](../../skills/github-ruleset/SKILL.md) | 用 GitHub ruleset 保护分支和发布标签，并检查已有的保护 |
 
 ### hf-skills
 

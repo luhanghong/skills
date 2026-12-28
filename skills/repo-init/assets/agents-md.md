@@ -21,10 +21,6 @@ only imports it.
   and branch names follow [Conventional Branch](https://conventionalbranch.org/).
 - `README.md` and `CONTRIBUTING.md` are canonical English; each translation
   in `docs/i18n/<NAME>.<locale>.md` changes in the same change set.
-- `.github/settings.yml` (the GitHub About panel) and
-  `.github/rulesets/*.json` (GitHub rulesets) are records GitHub does not
-  read: change the file first, then apply it on GitHub; copy a change made
-  on GitHub back into the file.
 - When a change makes a doc inaccurate, fix the doc in the same change set.
 
 ## Layout

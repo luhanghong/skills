@@ -1,8 +1,8 @@
 ---
 name: repo-docs
 description: >-
-  Creates or upgrades the front-page documents GitHub shows: a scenario-shaped README with verified badges, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, LICENSE, TERMS and CITATION.cff when they apply, docs/i18n translations, and a .github/settings.yml About record. Use for "write a README", "add a license", "add a code of conduct", "add a security policy", "add a contributing guide", "translate the README", or "add badges".
-compatibility: Requires git, a POSIX shell (Git Bash on Windows), and network access to the license, code of conduct, and badge hosts.
+  Creates or upgrades the front-page documents GitHub shows: a scenario-shaped README with verified badges, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, LICENSE, TERMS and CITATION.cff when they apply, docs/i18n translations, and the About panel. Use for "write a README", "add a license", "add a code of conduct", "add a security policy", "add a contributing guide", "translate the README", "add badges", or "set the repository description and topics".
+compatibility: Requires git, a POSIX shell (Git Bash on Windows), and network access to the license, code of conduct, and badge hosts. The About panel also needs the GitHub CLI (gh) logged in as an administrator of the repository.
 ---
 
 # Write the front-page documents
@@ -54,10 +54,10 @@ English is canonical. Translations of README and CONTRIBUTING live in `docs/i18n
 
 ## About panel
 
-When the user asks for the whole set of documents or for the About panel, and the repository is on GitHub, also write `.github/settings.yml` from the asset, as a record of the description, homepage, and topics. A request for a README alone does not include it. GitHub does not read it, so the owner applies it by hand. Topics come from the facts gathered (at most 20; lowercase, digits, `-`); GitHub refuses some, so the accepted set is copied back. Leave other keys in an existing file alone.
+When the user asks for the whole set of documents or for the About panel, and the repository is on GitHub, draft the description, homepage, and topics from the facts gathered (at most 20 topics; lowercase, digits, `-`). Show them as a difference from what is live, and set them with `gh repo edit` after a yes, since the panel is public at once. GitHub refuses some topics, so read the result back. Without `gh` or the rights, put the text in the report. A request for a README alone does not include the panel.
 
 ## Report
 
-Files written, moved, and deleted; the scenario, license, and header; badges shown and held back; every TODO. Remind the user to enable private vulnerability reporting if SECURITY links it, and to apply the About settings if they were written. Return to a calling skill; otherwise suggest `git-commit`.
+Files written, moved, and deleted; the scenario, license, and header; badges shown and held back; every TODO. Remind the user to enable private vulnerability reporting if SECURITY links it, and give the earlier About values as the undo if they changed. Return to a calling skill; otherwise suggest `git-commit`.
 
 The documents name nothing that exists only on this machine, such as a user-level skill. Apart from README emoji, translations, and license texts, they are ASCII.

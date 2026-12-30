@@ -16,7 +16,7 @@ Stop when `git rev-parse --show-prefix` prints something, because the directory 
 * **No repository**: `git init -b main`, or before git 2.28 `git init` and `git symbolic-ref HEAD refs/heads/main`.
 * **The project's own history**: leave it.
 * **A clone of a template or starter** (the user says so, or `https://api.github.com/repos/<owner>/<repo>` reports `"is_template": true`): ask which applies.
-  * **Fresh start** deletes `.git` and initializes again. This is the one irreversible step, so the question lists what would be lost: local-only commits, stashes, linked worktrees, and what `sh "<this skill's directory>/scripts/provenance-evidence.sh"` prints (branch and tag names origin lacks, submodule repositories inside `.git`). Without an answer, stop. Where symlinks are off, restage the skills adapter below afterwards, since the old index held its link mode.
+  * **Fresh start** deletes `.git` and initializes again. This is the one irreversible step, so the question lists what would be lost: local-only commits, stashes, linked worktrees, and what `sh "<this skill's directory>/scripts/provenance-evidence.sh"` prints (branch and tag names origin lacks, submodule repositories inside `.git`). Without an answer, stop. Where symlinks are off, restage the skills adapter below and a linked `CLAUDE.md` the same way afterwards, since the old index held their link mode.
   * **Keep history** renames the remote to `template`, which frees `origin`.
   * **This is the template**: keep everything, and leave the branching model unrecorded, since every copy would inherit it.
 
@@ -31,11 +31,13 @@ Copy what is missing from this skill's `assets/`:
 | `gitattributes` | `.gitattributes` | |
 | `gitignore` | `.gitignore` | the languages in use, see below |
 | `agents-md.md` | `AGENTS.md` | the `[TODO: ...]` lines, only with known facts; leave out the Conventions about files the project neither has nor gets in this run |
-| none | `CLAUDE.md` | the single line `@AGENTS.md`, since Claude Code does not read `AGENTS.md` |
+| none | `CLAUDE.md` | a symbolic link to `AGENTS.md`, see below |
 
 **Languages in `.gitignore`.** The asset holds only what every project ignores. For each language or framework the project uses, append the rules from the template GitHub maintains (`https://raw.githubusercontent.com/github/gitignore/main/<Name>.gitignore`, such as `Python` or `Node`) under a heading with its name; offline, write the few rules you are sure of. A rule that hides a file the project needs loses it silently, so leave out what the project does not produce, and check broad names: `lib/` in the Python template also hides a source directory called `lib`. In a directory that already held files, report what the result hides (`git status --ignored`).
 
-If an existing `CLAUDE.md` does not import `AGENTS.md`, offer to add the line.
+**`CLAUDE.md`.** Claude Code does not read `AGENTS.md`, so once that file exists, link it: `MSYS=winsymlinks:nativestrict ln -s AGENTS.md CLAUDE.md`. Where links are not permitted, or when the project has instructions for Claude Code alone, write a regular file with the line `@AGENTS.md` instead.
+
+If the two are already one file through a symbolic link, in either direction, leave it: a line written to the link lands in `AGENTS.md`. This includes a link whose target is still missing, and one checked out as a text file (`git ls-files -s` shows mode 120000). If any other existing `CLAUDE.md` does not import `AGENTS.md`, offer to add the line.
 
 **Skills adapter.** Claude Code reads project skills only from `.claude/skills`. When the project has `.agents/skills` and no `.claude/skills`, link it. If `.claude/skills` exists, leave it and report it when it is not this link, since `ln` would put a second link inside it:
 

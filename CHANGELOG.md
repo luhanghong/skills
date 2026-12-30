@@ -6,6 +6,13 @@ Notable changes to this project. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- `repo-init` creates `CLAUDE.md` as a symbolic link to `AGENTS.md` and leaves
+  an existing link between the two as it is. It writes the `@AGENTS.md` import
+  line only where links are not permitted or the project has instructions for
+  Claude Code alone.
+
 ## [0.8.0] - 2026-12-28
 
 ### Changed

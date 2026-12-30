@@ -1,7 +1,7 @@
 # Agent Instructions
 
 Instructions for every AI agent tool working in this repository. This file is
-the single source of instructions; `CLAUDE.md` only imports it.
+the single source of instructions; `CLAUDE.md` is a symbolic link to it.
 
 ## Project
 

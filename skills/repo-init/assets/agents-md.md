@@ -2,7 +2,7 @@
 
 Instructions for every AI agent tool working in this repository. This file is
 the single source of instructions; a tool-specific file such as `CLAUDE.md`
-only imports it.
+only points to it.
 
 ## Project
 

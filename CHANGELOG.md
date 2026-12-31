@@ -6,6 +6,21 @@ Notable changes to this project. The format follows
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-31
+
+### Changed
+
+- `repo-init` writes `CLAUDE.md` as a regular file with the `@AGENTS.md` import
+  line again, instead of a symbolic link, which a Windows checkout can turn
+  into a text file without the instructions. It still leaves a working link
+  between the two as it is, and offers to replace one that was checked out as a
+  text file.
+
+### Fixed
+
+- `repo-init` no longer says that Claude Code does not read `AGENTS.md`: it
+  does since 2.1.277, where the project has no `CLAUDE.md`.
+
 ## [0.9.0] - 2026-12-31
 
 ### Changed
@@ -202,7 +217,8 @@ Notable changes to this project. The format follows
 - `repo-skills` plugin: `repo-init`, `repo-docs`, `repo-brand`, and
   `repo-env-py`.
 
-[Unreleased]: https://github.com/luhanghong/skills/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/luhanghong/skills/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/luhanghong/skills/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/luhanghong/skills/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/luhanghong/skills/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/luhanghong/skills/compare/v0.6.1...v0.7.0

@@ -31,13 +31,17 @@ Copy what is missing from this skill's `assets/`:
 | `gitattributes` | `.gitattributes` | |
 | `gitignore` | `.gitignore` | the languages in use, see below |
 | `agents-md.md` | `AGENTS.md` | the `[TODO: ...]` lines, only with known facts; leave out the Conventions about files the project neither has nor gets in this run |
-| none | `CLAUDE.md` | a symbolic link to `AGENTS.md`, see below |
+| none | `CLAUDE.md` | the single line `@AGENTS.md`, see below |
 
 **Languages in `.gitignore`.** The asset holds only what every project ignores. For each language or framework the project uses, append the rules from the template GitHub maintains (`https://raw.githubusercontent.com/github/gitignore/main/<Name>.gitignore`, such as `Python` or `Node`) under a heading with its name; offline, write the few rules you are sure of. A rule that hides a file the project needs loses it silently, so leave out what the project does not produce, and check broad names: `lib/` in the Python template also hides a source directory called `lib`. In a directory that already held files, report what the result hides (`git status --ignored`).
 
-**`CLAUDE.md`.** Claude Code does not read `AGENTS.md`, so once that file exists, link it: `MSYS=winsymlinks:nativestrict ln -s AGENTS.md CLAUDE.md`. Where links are not permitted, or when the project has instructions for Claude Code alone, write a regular file with the line `@AGENTS.md` instead.
+**`CLAUDE.md`.** Claude Code before 2.1.277 does not read `AGENTS.md`, and later versions skip it by default where a `CLAUDE.md` exists. The import line works in all of them, with one limit to report when the project has subprojects: a session started in a subdirectory loads the root import only after the user approves it. Do not link the two instead: where git checks links out as text files, as on Windows by default, Claude Code would read only the file name.
 
-If the two are already one file through a symbolic link, in either direction, leave it: a line written to the link lands in `AGENTS.md`. This includes a link whose target is still missing, and one checked out as a text file (`git ls-files -s` shows mode 120000). If any other existing `CLAUDE.md` does not import `AGENTS.md`, offer to add the line.
+If the two are already one file through a symbolic link, in either direction, leave it: a line written to the link lands in `AGENTS.md`. This includes a link whose target is still missing.
+
+A `CLAUDE.md` link checked out as a text file (`git ls-files -s` shows mode 120000) gives Claude Code no instructions in this checkout, so report it and offer to replace it with the import line. Run `git rm --cached CLAUDE.md` before adding the new file, because git otherwise keeps the link mode and other checkouts get a broken link.
+
+If any other existing `CLAUDE.md` does not import `AGENTS.md`, offer to add the line.
 
 **Skills adapter.** Claude Code reads project skills only from `.claude/skills`. When the project has `.agents/skills` and no `.claude/skills`, link it. If `.claude/skills` exists, leave it and report it when it is not this link, since `ln` would put a second link inside it:
 
